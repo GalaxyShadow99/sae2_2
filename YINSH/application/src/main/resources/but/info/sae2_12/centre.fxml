@@ -10,4 +10,7 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="but.info.sae2_12.javafx.ControllerCentre"
             prefHeight="400.0" prefWidth="600.0">
+    <center>
+        <Pane fx:id="terrain"/>
+    </center>
 </BorderPane>
