@@ -1,0 +1,135 @@
+package but.info.sae2_12.javafx;
+
+import but.info.sae2_12.model.Model;
+import but.info.sae2_12.model.factory.FactoryCube;
+import but.info.sae2_12.model.factory.FactoryDoubled;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ColorPicker;
+import javafx.scene.control.ListView;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.Slider;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+
+public class ControllerJeu {
+
+    @FXML
+    private Button btnPartieAleatoire;
+    @FXML
+    private Button doubleLineState;
+    @FXML
+    private Button btnChargerEtatDoubled;
+    @FXML
+    private Button btnChargerEtatDefaut;
+    @FXML
+    private CheckBox cbModeEdition;
+    @FXML
+    private VBox zoneEdition;
+    @FXML
+    private RadioButton rbNoir;
+    @FXML
+    private ToggleGroup groupeEquipe;
+    @FXML
+    private RadioButton rbBlanc;
+    @FXML
+    private RadioButton rbAnneau;
+    @FXML
+    private ToggleGroup groupeElement;
+    @FXML
+    private RadioButton rbPion;
+    @FXML
+    private ColorPicker cpCaseType1;
+    @FXML
+    private ColorPicker cpCaseType2;
+    @FXML
+    private ColorPicker cpCaseType3;
+    @FXML
+    private CheckBox cbAfficherCoordonnees;
+    @FXML
+    private ListView<String> lvModeAffichage;
+    @FXML
+    private Slider sliderBordures;
+
+    private MainController mainController;
+    
+    public void setMainController(MainController mainController) {
+        this.mainController = mainController;
+        configurerActionsBoutons();
+        configurerActionsCouleurs();
+        configurerActionsCoordonnees(); // Configuration des écouteurs de coordonnées
+    }
+    
+    private void configurerActionsBoutons() {
+        Model modele = mainController.getModel();
+
+        btnPartieAleatoire.setOnAction(event -> {
+            FactoryCube factory = new FactoryCube();
+            modele.currentStateProperty().set(factory.randomGame()); 
+        });
+
+        doubleLineState.setOnAction(event -> {
+            FactoryCube factory = new FactoryCube();
+            modele.currentStateProperty().set(factory.stateForBlackLineTest());
+        });
+
+        btnChargerEtatDoubled.setOnAction(event -> {
+            FactoryDoubled factory = new FactoryDoubled();
+            modele.currentStateProperty().set(factory.stateForWhiteLineTest());
+        });
+
+        btnChargerEtatDefaut.setOnAction(event -> {
+            FactoryCube factory = new FactoryCube();
+            modele.currentStateProperty().set(factory.testState()); 
+        });
+    }
+
+    private void configurerActionsCouleurs() {
+        cpCaseType1.setOnAction(event -> mainController.couleurType1Property().set(cpCaseType1.getValue()));
+        cpCaseType2.setOnAction(event -> mainController.couleurType2Property().set(cpCaseType2.getValue()));
+        cpCaseType3.setOnAction(event -> mainController.couleurType3Property().set(cpCaseType3.getValue()));
+
+        mainController.couleurType1Property().set(cpCaseType1.getValue());
+        mainController.couleurType2Property().set(cpCaseType2.getValue());
+        mainController.couleurType3Property().set(cpCaseType3.getValue());
+    }
+
+    private void configurerActionsCoordonnees() {
+        cbAfficherCoordonnees.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            mainController.changerVisibiliteCoordonnees(newValue);
+        });
+
+        lvModeAffichage.getSelectionModel().selectedItemProperty().addListener((observable, oldMode, newMode) -> {
+            if (newMode != null) {
+                if (newMode.equals("Cubique")) {
+                    mainController.passerAffichageEnCubique();
+                } else if (newMode.equals("2D")) {
+                    mainController.passerAffichageEn2D();
+                }
+            }
+        });
+        
+        mainController.changerVisibiliteCoordonnees(cbAfficherCoordonnees.isSelected());
+    }
+
+    
+    public boolean getEdition() {
+    		
+    	return cbModeEdition.isSelected();
+    	
+    }
+    
+    @FXML
+    public void initialize() {
+        zoneEdition.disableProperty().bind(cbModeEdition.selectedProperty().not());
+        
+        cpCaseType1.setValue(Color.GREY);
+        cpCaseType2.setValue(Color.DARKGREY);
+        cpCaseType3.setValue(Color.LIGHTGREY);
+
+        lvModeAffichage.getItems().addAll("Cubique", "2D");
+        lvModeAffichage.getSelectionModel().selectFirst(); 
+    }   
+}
