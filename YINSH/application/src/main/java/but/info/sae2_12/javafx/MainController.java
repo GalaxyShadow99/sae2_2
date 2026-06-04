@@ -69,7 +69,7 @@ public class MainController implements Initializable {
         changeModeInteraction();
     }
 
-    // TA FONCTION INTACTE
+
     private Object changeModeInteraction() {
         if(JeuController.getEdition()){
             interactionMode = new EditionMode();
