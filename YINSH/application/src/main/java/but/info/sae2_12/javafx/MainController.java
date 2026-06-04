@@ -2,14 +2,17 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
+import javafx.beans.Observable;
+import javafx.beans.binding.Binding;
+import javafx.beans.binding.Bindings;
+import but.info.sae2_12.model.state.IState;
 import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.ObjectPropertyBase;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.fxml.Initializable;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.paint.Color;
@@ -29,12 +32,12 @@ public class MainController implements Initializable {
     @FXML
     private ControllerCentre controllerCentre;
 
+    private InteractionMode interactionMode;
+
     private BooleanProperty winner = new SimpleBooleanProperty(false);
+
     private Model model;
 
-    private InteractionMode interactionMode;
-    
-    private final DoubleProperty epaisseurBordures = new SimpleDoubleProperty(1.0);
     private final ObjectProperty<Color> couleurType1 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType2 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType3 = new SimpleObjectProperty<>();
@@ -42,11 +45,6 @@ public class MainController implements Initializable {
     public ObjectProperty<Color> couleurType1Property() { return couleurType1; }
     public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
     public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
-    public DoubleProperty epaisseurBorduresProperty() { return this.epaisseurBordures; }
-    
-    public InteractionMode getInteractionMode() {
-        return this.interactionMode;
-    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -57,56 +55,51 @@ public class MainController implements Initializable {
         controllerMenu.setMainController(this);
 
         winner.bind(model.getWinner());
-        winner.addListener((observable, oldValue, newValue) -> {
-            if (newValue) {
-                winnerPopUp(newValue);
-            }
-        });
 
-        model.currentStateProperty().addListener((obs, oldState, newState) -> updateInteractionMode());
-        controllerJeu.editionProperty().addListener((obs, oldVal, newVal) -> updateInteractionMode());
-
-        updateInteractionMode();
+        Bindings.createObjectBinding(() -> changeModeInteraction(),interactionMode);
     }
 
-    private void updateInteractionMode() {
-        if (controllerJeu.getEdition()) {
-            this.interactionMode = new EditionMode(this);
+    private Object changeModeInteraction() {
+        if(controllerJeu.getEdition()){
+            interactionMode = new EditionMode();
             controllerBas.changeLabelMode("Edition");
-        } else if (model != null && !model.getPawnsLines().isEmpty()) {
-            this.interactionMode = new RemoveLineMode(this);
+        }else if(!model.getPawnsLines().isEmpty()){
+            interactionMode = new RemoveLineMode();
             controllerBas.changeLabelMode("Retirer ligne");
-        } else {
-            this.interactionMode = new NormalMode(this);
+        }else {
+            interactionMode = new NormalMode();
             controllerBas.changeLabelMode("Normal");
         }
+        return null;
     }
 
-    public boolean winnerPopUp(Boolean winner) {
-        if (winner) {
-            Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION, "Winner", ButtonType.OK);
+    public boolean winnerPopUp(Boolean winner){
+        if(winner){
+            Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION,"Winner", ButtonType.OK);
             winnerPopUp.setTitle("Gagnant de la partie");
-            if (model.getCurrentState().winner() == Team.BLACK) {
+            if(model.getCurrentState().winner()== Team.BLACK){
                 winnerPopUp.setContentText("Victoire de BLACK");
-            } else {
+            }else{
                 winnerPopUp.setContentText("Victoire de Blanc");
             }
-            winnerPopUp.showAndWait();
         }
         return false;
     }
 
-    public Model getModel() {
+    public Model getModel(){
         return model;
     }
 
     public void changerVisibiliteCoordonnees(boolean visible) {
-    	
+        // Code pour masquer/afficher les labels des HexSquare
     }
+
     public void passerAffichageEnCubique() {
-    	
+        // Code pour changer le texte des labels en format Cube
     }
+
     public void passerAffichageEn2D() {
-    	
+        // Code pour changer le texte des labels en format 2D
     }
+
 }
