@@ -74,17 +74,22 @@ public class ControllerJeu {
             mainController.epaisseurBorduresProperty().set(newValue.doubleValue());
         });
     }
-    
+    	
     private void configurerActionsBoutons() {
         Model modele = mainController.getModel();
 
+        if(lvModeAffichage.getSelectionModel().getSelectedItem().toString().toLowerCase() != null) {
+        	System.out.println(lvModeAffichage.getSelectionModel().getSelectedItem().toString().toLowerCase());
+        };
+
+        
         btnPartieAleatoire.setOnAction(event -> {
-            FactoryCube factory = new FactoryCube();
+        	FactoryDoubled factory = new FactoryDoubled();
             modele.currentStateProperty().set(factory.randomGame()); 
         });
 
         doubleLineState.setOnAction(event -> {
-            FactoryCube factory = new FactoryCube();
+        	FactoryDoubled factory = new FactoryDoubled();
             modele.currentStateProperty().set(factory.stateForBlackLineTest());
         });
 
@@ -94,7 +99,7 @@ public class ControllerJeu {
         });
 
         btnChargerEtatDefaut.setOnAction(event -> {
-            FactoryCube factory = new FactoryCube();
+        	FactoryDoubled factory = new FactoryDoubled();
             modele.currentStateProperty().set(factory.testState()); 
         });
     }
@@ -148,14 +153,14 @@ public class ControllerJeu {
 
     @FXML
     public void initialize() {
-        zoneEdition.disableProperty().bind(cbModeEdition.selectedProperty().not());
+        zoneEdition.disableProperty().bind(cbModeEdition.selectedProperty().not()); // pour désactiver la zone complète en fct de l'état de la checkbox
         
         cpCaseType1.setValue(Color.GREY);
         cpCaseType2.setValue(Color.DARKGREY);
         cpCaseType3.setValue(Color.LIGHTGREY);
 
         lvModeAffichage.getItems().addAll("Cubique", "2D");
-        lvModeAffichage.getSelectionModel().selectFirst(); 
+        lvModeAffichage.getSelectionModel().select(1); 
     }
 
 }

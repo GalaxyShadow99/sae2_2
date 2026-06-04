@@ -94,4 +94,8 @@ public class ControllerIA {
         alert.setContentText("Veuillez entrer des nombres valides.");
         alert.showAndWait();
     }
+    
+    public void updateProgressBar() {
+    	
+    }
 }

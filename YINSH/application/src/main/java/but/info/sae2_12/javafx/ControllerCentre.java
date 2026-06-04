@@ -55,7 +55,6 @@ public class ControllerCentre {
             HexSquare hex = new HexSquare(coor, couleurInitiale, mainController);
             hexSquares.put(coor, hex);
             terrain.getChildren().add(hex);
-            terrain.getChildren().add(hex.getLabel());
 
             if (type == 0) {
                 mainController.couleurType1Property().addListener((obs, oldColor, newColor) -> {
