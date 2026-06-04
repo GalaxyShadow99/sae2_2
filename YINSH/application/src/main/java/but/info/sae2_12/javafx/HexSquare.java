@@ -33,12 +33,12 @@ public class HexSquare extends Polygon {
         double espacementX = LARGEUR / 2.0; 
         double espacementY = HAUTEUR * 0.75; 
 
-        double offsetX = 250.0;
+        double offsetX = 70.0;
         double offsetY = 100.0;
 
         double centerX = (centre.x() * espacementX) + offsetX;
         double centerY = (centre.y() * espacementY) + offsetY;
-
+        
         this.getPoints().addAll(
             centerX - LARGEUR / 2, centerY - HAUTEUR / 4, // haut gauche
             centerX,               centerY - HAUTEUR / 2, // haut
@@ -49,6 +49,7 @@ public class HexSquare extends Polygon {
         );
 
         this.label = new Label(coor.toString());
+        this.label.setStyle("-fx-font-weight: bold; -fx-text-fill: black;"); // en gras donc bien lisible
         
         mainController.modeAffichageProperty().addListener((obs, oldMode, newMode) -> {
             if ("Cubique".equals(newMode)) {
@@ -56,10 +57,9 @@ public class HexSquare extends Polygon {
             } else {
                 this.label.setText(this.coor.to2DCoordinate().toString());
             }
-        });
-        
-        this.label.setLayoutX(centerX - 10);
-        this.label.setLayoutY(centerY - 5);
+        });        
+        this.label.setLayoutX(centerX - 20); 
+        this.label.setLayoutY(centerY - 8);
         this.label.visibleProperty().bind(mainController.afficherCoordonneesProperty());
         
         configurerEvenements();

@@ -11,7 +11,6 @@ public class Move extends Action {
         this.to = to;
     }
 
-
     public Coordinate getTo() {
         return to;
     }
@@ -26,5 +25,11 @@ public class Move extends Action {
 
     public void setFrom(Coordinate from) {
         this.from = from;
+    }
+
+    // --- À AJOUTER ---
+    @Override
+    public String toString() {
+        return "Déplacement suggeré de " + from + " vers " + to;
     }
 }

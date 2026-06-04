@@ -26,6 +26,7 @@ public class App extends Application {
     	
         scene = new Scene(fxmlLoader.load(), 1200,900);
         stage.setScene(scene);
+        stage.setTitle("");
         stage.show();
     }
 

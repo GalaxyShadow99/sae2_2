@@ -57,13 +57,9 @@ public class ControllerCentre {
             hexSquares.put(coor, hex);
             terrain.getChildren().add(hex);
 
-            Label label = hex.getLabel();
-            label.setLayoutX(hex.getPoints().get(0));
-            label.setLayoutY(hex.getPoints().get(1));
-            terrain.getChildren().add(label);
+            terrain.getChildren().add(hex.getLabel());
         }
     }
-
     private void mettreAJourJetons(IState state) {
         for (HexSquare hex : hexSquares.values()) {
             if (hex.getForme() != null) {
@@ -72,6 +68,11 @@ public class ControllerCentre {
             }
         }
 
+        double espacementX = 60.0 / 2.0; 
+        double espacementY = 60.0 * 0.75;  // valeur manuelle pour essayer de centrer plateau !
+        double offsetX = 70.0;
+        double offsetY = 100.0;
+        
         Map<Coordinate, Token> board = state.board();
         for (Map.Entry<Coordinate, Token> entry : board.entrySet()) {
             Coordinate coor = entry.getKey();
@@ -79,8 +80,9 @@ public class ControllerCentre {
             HexSquare hex = hexSquares.get(coor);
 
             if (hex != null && token != null) {
-                double centerX = coor.to2DCoordinate().x();
-                double centerY = coor.to2DCoordinate().y();
+                double centerX = (coor.to2DCoordinate().x() * espacementX) + offsetX;
+                double centerY = (coor.to2DCoordinate().y() * espacementY) + offsetY;
+                
                 Circle nouvelleForme = null;
 
                 if (token instanceof Ring) {
@@ -101,7 +103,6 @@ public class ControllerCentre {
             }
         }
     }
-
     public HexSquare getHexSquare(Coordinate coor) {
         return hexSquares.get(coor);
     }

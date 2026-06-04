@@ -1,7 +1,6 @@
 package but.info.sae2_12.model.actions;
 
 import coordinates.Coordinate;
-
 import java.util.Set;
 
 public class RemoveLine extends Action {
@@ -27,5 +26,11 @@ public class RemoveLine extends Action {
 
     public void setRing(Coordinate ring) {
         this.ring = ring;
+    }
+
+    // --- À AJOUTER ---
+    @Override
+    public String toString() {
+        return "Ligne de pions à retirer : " + line + "\nAnneau reécupérer sur case : " + ring;
     }
 }
