@@ -117,4 +117,7 @@ public class HexSquare extends Polygon {
         this.couleurDeBase = nouvelleCouleur;
         this.setFill(nouvelleCouleur);
     }
+    public Color getCouleurDeBase() {
+        return couleurDeBase;
+    }
 }
