@@ -29,7 +29,7 @@ public class ControllerBas {
     private void configurerBindings() {
         Model modele = mainController.getModel();
 
-        // 1Écouteur changements état modèle
+        // Écouteur changements état modèle
         modele.currentStateProperty().addListener((observable, oldState, newState) -> {
             if (newState != null) {
                 joueurActuel.setText(modele.getTurn().toString());

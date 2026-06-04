@@ -1,8 +1,10 @@
 package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
+import but.info.sae2_12.model.Team;
 import but.info.sae2_12.model.factory.FactoryCube;
 import but.info.sae2_12.model.factory.FactoryDoubled;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -59,7 +61,8 @@ public class ControllerJeu {
         this.mainController = mainController;
         configurerActionsBoutons();
         configurerActionsCouleurs();
-        configurerActionsCoordonnees(); // Configuration des écouteurs de coordonnées
+        configurerActionsCoordonnees();
+        configurerActionsSlider();
     }
     
     private void configurerActionsBoutons() {
@@ -114,13 +117,33 @@ public class ControllerJeu {
         mainController.changerVisibiliteCoordonnees(cbAfficherCoordonnees.isSelected());
     }
 
-    
-    public boolean getEdition() {
-    		
-    	return cbModeEdition.isSelected();
-    	
+    private void configurerActionsSlider() {
+        sliderBordures.setMin(1);
+        sliderBordures.setMax(5);
+        sliderBordures.valueProperty().addListener((observable, oldValue, newValue) -> {
+            mainController.epaisseurBorduresProperty().set(newValue.doubleValue());
+        });
     }
-    
+
+    public boolean getEdition() {
+        return cbModeEdition.isSelected();
+    }
+
+    public ObservableValue<Boolean> editionProperty() {
+        return cbModeEdition.selectedProperty();
+    }   
+
+    public Team getEquipeSelectionnee() {
+        if (rbNoir.isSelected()) {
+            return Team.BLACK;
+        }
+        return Team.WHITE;
+    }
+
+    public boolean isAnneauSelectionne() {
+        return rbAnneau.isSelected();
+    }
+
     @FXML
     public void initialize() {
         zoneEdition.disableProperty().bind(cbModeEdition.selectedProperty().not());
@@ -131,5 +154,5 @@ public class ControllerJeu {
 
         lvModeAffichage.getItems().addAll("Cubique", "2D");
         lvModeAffichage.getSelectionModel().selectFirst(); 
-    }   
+    }
 }
