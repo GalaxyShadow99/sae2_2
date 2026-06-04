@@ -27,7 +27,7 @@ public class ControllerBas {
     }
 
     private void configurerBindings() {
-        Model modele = mainController.getModele();
+        Model modele = mainController.getModel();
 
         // 1Écouteur changements état modèle
         modele.currentStateProperty().addListener((observable, oldState, newState) -> {
