@@ -62,7 +62,7 @@ public class ControllerIA {
         double aiScore = miniMax.evaluate(state, ai.getAiTeam());
         double opponentScore = miniMax.evaluate(state, ai.getAiTeam().other());
         double total = Math.abs(aiScore) + Math.abs(opponentScore);
-        double moy = (total == 0) ? 0.5 : (aiScore / total);
+        double moy = ((total / 2) % 10) / 10;
         moy = Math.max(0.0, Math.min(1.0, moy));
 
         progressBarEval.setProgress(moy);
