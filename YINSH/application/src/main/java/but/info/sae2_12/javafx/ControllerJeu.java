@@ -17,8 +17,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
 /**
- * Controller de la partie droite du jeu, permet de changer les couleurs et tout ce qui est marqué quand tu lances
- * l'appli, je vais pas non plus tout décrire sachant que les noms sont explicites
+ * Controller de la partie droite du jeu, permet de changer les couleurs ...
+ * noms explicites, il est tard pas besoin de plus de documentation 
  */
 public class ControllerJeu {
 
@@ -63,7 +63,6 @@ public class ControllerJeu {
     
     /**
      * Permet de relier ce Controller avec le Controller des Controllers
-     *
      * @param mainController le Controller principal du jeu
      */
     public void setMainController(MainController mainController) {
@@ -77,7 +76,7 @@ public class ControllerJeu {
     /**
      * Configure l'épaisseur des bordures des cases à l'aide d'un slider par valeur entière
      * Les valeurs sont comprises entre 1 et 5
-     * oui depuis tout à l'heure je me fais chier à écrire, c'est pas une IA
+     * oui depuis tout à l'heure je me fais ch*er à écrire, c'est pas une IA :\
      */
     private void configurerActionsSlider() {
     	sliderBordures.setMin(1);
@@ -90,7 +89,7 @@ public class ControllerJeu {
     }
     	
     /**
-     * Permet de gérer les boutons type Aléatoire et Tests les 4 premiers à droite même si y en a que 4
+     * Permet de gérer les boutons
      */
     private void configurerActionsBoutons() {
         Model modele = mainController.getModel();
@@ -123,7 +122,7 @@ public class ControllerJeu {
     }
 
     /**
-     * Gère la sélection des couleurs, absolument infâme  coder, merci Monsieur
+     * Gère la sélection des couleurs
      */
     private void configurerActionsCouleurs() {
         cpCaseType1.setOnAction(event -> mainController.couleurType1Property().set(cpCaseType1.getValue()));
@@ -137,7 +136,7 @@ public class ControllerJeu {
 
     /**
      * Permet de gérer comment sont afficher les coordonnées
-     * Pourquoi souffir ?
+     * Pas passé un très bon moment dessus pour être franc
      */
     private void configurerActionsCoordonnees() {
         cbAfficherCoordonnees.selectedProperty().addListener((observable, oldValue, newValue) -> {
@@ -181,7 +180,7 @@ public class ControllerJeu {
     }
 
     /**
-     * Permet d'initialiser le Controller de jeu
+     * Initialise les valeurs de l'UI et bindings
      */
     @FXML
     public void initialize() {

@@ -11,7 +11,7 @@ import javafx.scene.control.*;
 
 /**
  * Controller de l'IA, permet d'afficher tous les paramètres de l'IA et d'avoir de l'aide
- * si on est nul au jeu (quand même)
+ * si on est nul au jeu (comme moi)
  */
 public class ControllerIA {
 
@@ -29,15 +29,15 @@ public class ControllerIA {
     private MinimaxAI ai = new MinimaxAI(Team.WHITE,3);
 
     /**
-     * Relie le Controller IA avec le Controller des Controller
-     *
+     * Relie le Controller IA avec Main controller
      * @param mainController le Controller des Controller
      */
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
     }
+    
     /**
-     * Initialise le Controller IA avec le poids par défaut (normalement le programme pèse pas trop lourd)
+     * Initialise le Controller IA avec le poids par défaut (normalement le programme pèse pas trop lourd :D)
      */
     @FXML
     public void initialize() {
@@ -51,8 +51,7 @@ public class ControllerIA {
     }
 
     /**
-     * Permet d'appliquer les poids choisis par le joueur pour ajuster la difficulté
-     * peut-être tait trop ou pas assez compliqué
+     * Permet d'appliquer les poids choisis par le joueur pour ajuster le bot
      */
     private void applyWeights() {
         try {
@@ -68,9 +67,8 @@ public class ControllerIA {
     }
 
     /**
-     * utilisé par applyWeights pour trouver les valeurs rentrées par le joueur
-     * Renvoi la valeur de base si c'est illisible
-     *
+     * utilisé par applyWeights récupérerval saisies
+     * Renvoi la valeur de base si problmeme
      * @param tf le champ de texte à analyser
      * @param defaultValue la valeur par défaut si l'analyse échoue
      * @return la valeur numérique lue, ou la valeur par défaut des poids
@@ -83,8 +81,7 @@ public class ControllerIA {
         }
     }
     /**
-     * Update la barre de progression de la Domination Humain Machine (DHM) en fonction des valeurs des poids avant
-     *
+     * Update la barre de progression en fonction des valeurs des poids 
      * @param state l'état du jeu à évaluer
      */
     public void updateProgressBar(IState state) {
@@ -97,7 +94,7 @@ public class ControllerIA {
         progressBarEval.setProgress(moy);
     }
     /**
-     * Aide apportée par l'IA pour la combattre, si jamais on est une petite merde au jeu
+     * Aide apportée par l'IA pour la combattre, si jamais on est eclaté (comme moi...) au jeu
      */
     @FXML
     private void onMeilleurCoup() {
@@ -115,8 +112,8 @@ public class ControllerIA {
     }
 
     /**
-     * Permet d'afficher des erreurs si le besoin s'en fait sentir (des Pop Up tah l'époque)
-     *
+     * Permet d'afficher des erreurs si le besoin se fait sentir d'mbeter l'utilisateur qui nous donne une note définissant notre année
+     * (autant vous dire qu'on en abuse pas)
      * @param title le titre de la pop up
      */
     private void showAlert(String title) {

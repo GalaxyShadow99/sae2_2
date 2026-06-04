@@ -23,11 +23,10 @@ public class HexSquare extends Polygon {
     private MainController mainController;
 
     /**
-     * Permet de faire un Hexagone là-bas, pas n'importe où
-     *
+     * Permet de faire un Hexagone     
      * @param coor            la coordonnée de la case sur le plateau
      * @param couleurInitiale la couleur initiale
-     * @param mainController  le Controller des Controller
+     * @param mainController  le Controller Main
      */
     public HexSquare(Coordinate coor, Color couleurInitiale, MainController mainController) {
         this.coor = coor;
@@ -111,7 +110,6 @@ public class HexSquare extends Polygon {
 
     /**
      * Permet de savoir il y a quelle case ici
-     *
      * @return la coordonnée de la case
      */
     public Coordinate getCoordinate() {
@@ -119,8 +117,7 @@ public class HexSquare extends Polygon {
     }
 
     /**
-     * Renvoi le libellé d'une case précise, pas une autre
-     *
+     * Renvoi le libellé d'une case précise, pile celle demandée
      * @return le libellé de la case
      */
     public Label getLabel() {
@@ -128,8 +125,7 @@ public class HexSquare extends Polygon {
     }
 
     /**
-     * Permet de savoir ce qu'il y a sur une case donné, type pion ou anneau
-     *
+     * Permet de savoir ce qu'il y a sur une case donné
      * @return le type affiché, ou null si aucun
      */
     public Shape getForme() {
@@ -138,7 +134,6 @@ public class HexSquare extends Polygon {
 
     /**
      * Définit ce qu'il faut afficher ici, pion ou anneau
-     *
      * @param nouvelleForme ce qu'il faut afficher pion ou anneau
      */
     public void setForme(Shape nouvelleForme) {
@@ -147,7 +142,6 @@ public class HexSquare extends Polygon {
 
     /**
      * Modifie et update la couleur de la case
-     *
      * @param nouvelleCouleur la nouvelle couleur
      */
     public void setCouleurDeBase(Color nouvelleCouleur) {

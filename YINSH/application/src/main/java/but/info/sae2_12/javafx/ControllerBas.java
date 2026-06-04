@@ -7,24 +7,16 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
 /**
- * Contrôleur de la barre d'état inférieure.
- * <p>
- * Affiche le joueur courant, le nombre d'anneaux restants par équipe
- * et le nom du mode d'interaction actif.
- * </p>
+ * Contrôleur de la barre inférieure, avec équipe et nb Pawn par équipe
  */
 public class ControllerBas {
 
-    /** Libellé du joueur actuel. */
     @FXML
     private Label joueurActuel;
-    /** Libellé du mode d'interaction actif. */
     @FXML
     private Label modeActuel;
-    /** Libellé du nombre d'anneaux restants pour l'équipe noire. */
     @FXML
     private Label anneauxNoir;
-    /** Libellé du nombre d'anneaux restants pour l'équipe blanche. */
     @FXML
     private Label anneauxBlanc;
     
@@ -32,9 +24,7 @@ public class ControllerBas {
     private MainController mainController;
 
     /**
-     * Relie ce contrôleur au contrôleur principal et configure les
-     * liaisons avec le modèle de jeu.
-     *
+     * Relie ce contrôleur au Main contrôleur  
      * @param mainController le contrôleur principal de l'application
      */
     public void setMainController(MainController mainController) {
@@ -43,8 +33,7 @@ public class ControllerBas {
     }
 
     /**
-     * Configure les écouteurs et l'affichage initial des informations
-     * de la barre d'état (joueur courant, nombre d'anneaux).
+     * Configure les listeners et l'affichage initial des infos
      */
     private void configurerBindings() {
         Model modele = mainController.getModel();
@@ -67,7 +56,7 @@ public class ControllerBas {
     }
 
     /**
-     * Modifie le texte affiché pour le mode d'interaction actif.
+     * Modifie le texte affiché sur l'UI.
      *
      * @param mode le nom du mode à afficher
      */

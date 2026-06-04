@@ -17,8 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- *Contrôle la zone central de l'application, permet d'afficher quelques trucs comme des Hello World
- * ou juste une photo assez bizarre mais seulement au milieu
+ *Contrôle la zone central de l'app, pour afficher le plateau
  */
 public class ControllerCentre {
     @FXML
@@ -30,7 +29,7 @@ public class ControllerCentre {
     private static final Color COULEUR_3 = Color.LIGHTGRAY;
     
     /**
-     * Permet de lier ce Controller au Controller des Controller
+     * Permet de lier ce Controller au Controller des Controller (le saint Controleur)
      * @param mainController le Controller des Controller
      */
     public void setMainController(MainController mainController){
@@ -48,7 +47,7 @@ public class ControllerCentre {
     }
 
     /**
-     * Crée l'ensemble des cases hexagonales du plateau à partir de l'état actuel du jeu et les ajoute au jeu
+     * Crée l'ensemble des cases hexa du plateau à partir de l'état actuel 
      */
     private void creerTerrain(){
         terrain.getChildren().clear();
@@ -93,9 +92,7 @@ public class ControllerCentre {
     }
     /**
      * Met à jour l'affichage des anneaux et des pions sur le plateau
-     * en fonction de l'état actuel des choses
-     *
-     * @param state l'état du jeu contenant les trucs, anneaux et pions, à afficher
+     * @param state l'état du jeu contenant les anneaux et pions
      */
     private void mettreAJourJetons(IState state) {
         for (HexSquare hex : hexSquares.values()) {
@@ -106,7 +103,7 @@ public class ControllerCentre {
         }
 
         double espacementX = 60.0 / 2.0; 
-        double espacementY = 60.0 * 0.75;  // valeur manuelle pour essayer de centrer plateau !
+        double espacementY = 60.0 * 0.75;  // valeur manuelle pour essayer de centrer plateau ! 
         double offsetX = 70.0;
         double offsetY = 100.0;
         
@@ -141,19 +138,17 @@ public class ControllerCentre {
         }
     }
     /**
-     * Retourne la case hexagonale correspondant à une coordonnée
-     *
-     * @param coor la coordonnée de la case
-     * @return la case hexagonale associée, ou {@code null} si aucune case existe
+     * Retourne la case hexag correspondant à une coordonnee
+     * @param coor : coordonnée de la case
+     * @return la case hexagonale associée, voir {@code null} si aucune case existe
      */
     public HexSquare getHexSquare(Coordinate coor) {
         return hexSquares.get(coor);
     }
 
     /**
-     * Déclenche l'update de la barre de progression de la Domination Humain Machine (DHM)
-     *
-     * @param mouseEvent l'événement permettant de trigger cet update
+     * Déclenche update de la barre de progression 
+     * @param mouseEvent l'événement permettant de trigger cette méthode
      */
     public void updateProgressBar(MouseEvent mouseEvent) {
         mainController.updateProgressBar();

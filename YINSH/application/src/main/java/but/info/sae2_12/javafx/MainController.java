@@ -19,7 +19,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- * Controller des Controller
+ * Controller des Controller, le grand chef
  * Gère tout, c'est aussi simple XD
  */
 public class MainController implements Initializable {
@@ -43,28 +43,12 @@ public class MainController implements Initializable {
     private final ObjectProperty<Color> couleurType2 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType3 = new SimpleObjectProperty<>();
 
-    /**
-     * Renvoi la couleur en type 1
-     *
-     * @return la COULEUR en 1
-     */
     public ObjectProperty<Color> couleurType1Property() { return couleurType1; }
-    /**
-     * Renvoi la couleur en type 2 (j'espère que c'est pas le diabète)
-     *
-     * @return la COULEUR en 2
-     */
     public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
-    /**
-     * Renvoi la couleur en type 3 (bon... C'est le diabète)
-     *
-     * @return la COULEUR en 3
-     */
     public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
 
     /**
      * Initialisation DU Controller des Controller
-     *
      * @param url l'emplacement utilisé pour les chemins relatifs
      * @param resourceBundle les ressources
      */
@@ -96,8 +80,7 @@ public class MainController implements Initializable {
 
     /**
      * Bascule le mode d'interaction en fonction de l'état du jeu et de la sélection du joueur
-     *
-     * @return  null, pourquoi faire un return dans la Javadoc à ce point ?
+     * @return  null
      */
     private Object changeModeInteraction() {
         if(JeuController.getEdition()){
@@ -115,7 +98,6 @@ public class MainController implements Initializable {
 
     /**
      * Affiche une Pop up de victoire si un winner est détecté.
-     *
      * @param winner true si un gagnant doit être annoncé
      * @return false après affichage
      */
@@ -135,7 +117,6 @@ public class MainController implements Initializable {
 
     /**
      * Renvoi le jeu
-     *
      * @return le jeu
      */
     public Model getModel() {
@@ -144,7 +125,6 @@ public class MainController implements Initializable {
 
     /**
      * Modifie la visibilité des coordonnées sur les cases.
-     *
      * @param visible true pour afficher les coordonnées, false sinon
      */
     public void changerVisibiliteCoordonnees(boolean visible) {
@@ -165,18 +145,12 @@ public class MainController implements Initializable {
         this.modeAffichage.set("2D");
     }
 
-    /**
-     * Renvoi l'intéraction actuel des choses
-     *
-     * @return le mode d'interaction courant
-     */
     public InteractionMode getInteractionMode() {
         return this.interactionMode;
     }
 
     /**
-     * Renvoi l'épaisseur des bordures
-     *
+     * Renvoi la property d'épaisseur des bordures
      * @return l'épaisseur des bordures
      */
     public DoubleProperty epaisseurBorduresProperty() {
@@ -184,8 +158,7 @@ public class MainController implements Initializable {
     }
 
     /**
-     * Renvoi la visibilité des coordonnées.
-     *
+     * Renvoi la property de visibilité des coordonnées.
      * @return la visibilité des coordonnées
      */
     public BooleanProperty afficherCoordonneesProperty() {
@@ -193,8 +166,7 @@ public class MainController implements Initializable {
     }
 
     /**
-     * Renvoi du mode d'affichage des coordonnées.
-     *
+     * Renvoi property du mode d'affichage des coordonnées.
      * @return le mode d'affichage
      */
     public ObjectProperty<String> modeAffichageProperty() {

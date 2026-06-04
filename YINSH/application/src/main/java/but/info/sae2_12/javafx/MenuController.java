@@ -23,7 +23,6 @@ public class MenuController {
 
     /**
      * Permet de lier ce Controller au Controller des Controller (j'adore dire ça)
-     *
      * @param mainController le Controller des Controller
      */
     public void setMainController(MainController mainController) {
@@ -31,7 +30,7 @@ public class MenuController {
     }
 
     /**
-     * Affiche une Pop Up d'information "À propos" avec les membres de notre groupe et seulement le nôtre
+     * Affiche une Pop Up d'information "À propos"
      */
     @FXML
     public void aPropos() {
@@ -43,7 +42,7 @@ public class MenuController {
     }
 
     /**
-     * Permet de sauvegarder le jeu, sympa
+     * Permet de sauvegarder le jeu
      */
     @FXML
     public void sauveSous() {
@@ -80,7 +79,7 @@ public class MenuController {
     }
 
     /**
-     * Charge la partie sauvegarder plus haut, sinon pourquoi sauvegarder ?
+     * Charge la partie sauvegardée plus haut
      */
     @FXML
     public void charge() {
@@ -121,15 +120,13 @@ public class MenuController {
                 Token token = "RING".equals(parties[1]) ? new Ring(team) : new Pawn(team);
                 board.put(coord, token);
             }
-            // A completé
 
         } catch (IOException e) {
             showErreur("Erreur lors du chargement : " + e.getMessage());
         }
     }
     /**
-     * Cherche yne case pour trouver ses coordonnées
-     *
+     * Cherche une case pour trouver ses coordonnées
      * @param state l'état contenant les coordonnées du plateau
      * @param repr  la représentation textuelle de la coordonnée recherchée
      * @return la coordonnée trouvée, ou {@code null} si aucune correspondance
@@ -145,7 +142,6 @@ public class MenuController {
 
     /**
      * Affiche une boîte de dialogue d'erreur avec un message donné.
-     *
      * @param message le message d'erreur à afficher
      */
     private void showErreur(String message) {
