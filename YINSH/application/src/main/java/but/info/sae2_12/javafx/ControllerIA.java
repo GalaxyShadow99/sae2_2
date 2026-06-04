@@ -36,11 +36,6 @@ public class ControllerIA {
         AnneauRetire.setText("1000");
         Pion.setText("10");
 
-        Anneau.setOnAction(e -> applyWeights());
-        Victoire.setOnAction(e -> applyWeights());
-        LigneDe4.setOnAction(e -> applyWeights());
-        AnneauRetire.setOnAction(e -> applyWeights());
-        Pion.setOnAction(e -> applyWeights());
     }
 
     private void applyWeights() {
@@ -74,6 +69,7 @@ public class ControllerIA {
     }
     @FXML
     private void onMeilleurCoup() {
+        applyWeights();
         IState state = mainController.getModel().getCurrentState();
         if (state == null) return;
 
