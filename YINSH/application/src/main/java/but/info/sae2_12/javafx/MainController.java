@@ -72,10 +72,10 @@ public class MainController implements Initializable {
 
     private Object changeModeInteraction() {
         if(JeuController.getEdition()){
-            interactionMode = new EditionMode();	
+            interactionMode = new EditionMode(this);
             BasController.changeLabelMode("Edition");
         }else if(!model.getPawnsLines().isEmpty()){
-            interactionMode = new RemoveLineMode();
+            interactionMode = new RemoveLineMode(this);
             BasController.changeLabelMode("Retirer ligne");
         }else {
             interactionMode = new NormalMode();
