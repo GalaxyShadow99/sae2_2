@@ -41,23 +41,40 @@ public class ControllerCentre {
     private void creerTerrain(){
         Map<Coordinate, ?> plateau = mainController.getModel().getBoard();
 
-        int i=0;
+        int i = 0;
         for (Coordinate coor : plateau.keySet()){
-            Color couleur;
-            if (i % 3 == 0) {
-                couleur = COULEUR_1;
-            } else if (i % 3 == 1) {
-                couleur = COULEUR_2;
-            } else {
-                couleur = COULEUR_3;
-            }
+            int type = i % 3;
             i++;
 
-            HexSquare hex = new HexSquare(coor, couleur, mainController);
+            Color couleurInitiale = switch (type) {
+                case 0 -> mainController.couleurType1Property().get();
+                case 1 -> mainController.couleurType2Property().get();
+                default -> mainController.couleurType3Property().get();
+            };
+
+            HexSquare hex = new HexSquare(coor, couleurInitiale, mainController);
             hexSquares.put(coor, hex);
             terrain.getChildren().add(hex);
-
             terrain.getChildren().add(hex.getLabel());
+
+            if (type == 0) {
+                mainController.couleurType1Property().addListener((obs, oldColor, newColor) -> {
+                    hex.setCouleurDeBase(newColor);
+                });
+            } else if (type == 1) {
+                mainController.couleurType2Property().addListener((obs, oldColor, newColor) -> {
+                    hex.setCouleurDeBase(newColor);
+                });
+            } else {
+                mainController.couleurType3Property().addListener((obs, oldColor, newColor) -> {
+                    hex.setCouleurDeBase(newColor);
+                });
+            }
+
+            Label label = hex.getLabel();
+            label.setLayoutX(hex.getPoints().get(0));
+            label.setLayoutY(hex.getPoints().get(1));
+            terrain.getChildren().add(label);
         }
     }
     private void mettreAJourJetons(IState state) {
