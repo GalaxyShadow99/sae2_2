@@ -2,13 +2,17 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
+import but.info.sae2_12.model.state.IState;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.ObjectPropertyBase;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-
+import javafx.scene.paint.Color;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -31,6 +35,14 @@ public class MainController implements Initializable {
 
     private Model model;
 
+    private final ObjectProperty<Color> couleurType1 = new SimpleObjectProperty<>();
+    private final ObjectProperty<Color> couleurType2 = new SimpleObjectProperty<>();
+    private final ObjectProperty<Color> couleurType3 = new SimpleObjectProperty<>();
+
+    public ObjectProperty<Color> couleurType1Property() { return couleurType1; }
+    public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
+    public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
+    
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         controllerBas.setMainController(this);
@@ -38,7 +50,7 @@ public class MainController implements Initializable {
         controllerIA.setMainController(this);
         controllerJeu.setMainController(this);
         controllerMenu.setMainController(this);
-
+        
     }
 
     public boolean winnerPopUp(Boolean winner){
@@ -57,4 +69,17 @@ public class MainController implements Initializable {
     public Model getModel(){
         return model;
     }
+    
+    public void changerVisibiliteCoordonnees(boolean visible) {
+        // Code pour masquer/afficher les labels des HexSquare
+    }
+
+    public void passerAffichageEnCubique() {
+        // Code pour changer le texte des labels en format Cube
+    }
+
+    public void passerAffichageEn2D() {
+        // Code pour changer le texte des labels en format 2D
+    }
+    
 }
