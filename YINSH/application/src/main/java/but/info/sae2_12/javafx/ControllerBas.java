@@ -29,19 +29,12 @@ public class ControllerBas {
     private void configurerBindings() {
         Model modele = mainController.getModel();
 
-        // 1Écouteur changements état modèle
+        // Écouteur changements état modèle
         modele.currentStateProperty().addListener((observable, oldState, newState) -> {
             if (newState != null) {
                 joueurActuel.setText(modele.getTurn().toString());
                 anneauxNoir.setText(String.valueOf(modele.getRings(Team.BLACK).size()));
                 anneauxBlanc.setText(String.valueOf(modele.getRings(Team.WHITE).size()));
-            }
-        });
-
-        // Écouteur mode d'interaction 
-        mainController.interactionModeProperty().addListener((observable, oldMode, newMode) -> {
-            if (newMode != null) {
-                modeActuel.setText(newMode.getClass().getSimpleName());
             }
         });
 
@@ -51,9 +44,9 @@ public class ControllerBas {
             anneauxNoir.setText(String.valueOf(modele.getRings(Team.BLACK).size()));
             anneauxBlanc.setText(String.valueOf(modele.getRings(Team.WHITE).size()));
         }
+    }
 
-        if (mainController.interactionModeProperty().get() != null) {
-            modeActuel.setText(mainController.interactionModeProperty().get().getClass().getSimpleName());
-        }
+    public void changeLabelMode(String string){
+        modeActuel.setText(string);
     }
 }

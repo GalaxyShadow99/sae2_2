@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="275.0" spacing="12.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="but.info.sae2_12.javafx.ControllerGauche">
+   <children>
+      
+      <Button fx:id="btnPartieAleatoire" alignment="CENTER" mnemonicParsing="false" prefWidth="180.0" text="Partie Aléatoire" />
+      <Button fx:id="doubleLineState" alignment="CENTER" mnemonicParsing="false" prefWidth="180.0" text="Double Black Line State" />
+      <Button fx:id="btnChargerEtatDoubled" alignment="CENTER" mnemonicParsing="false" prefWidth="180.0" text="Double White Line State" />
+      <Button fx:id="btnChargerEtatDefaut" alignment="CENTER" mnemonicParsing="false" prefWidth="180.0" text="Configuration Défaut" />
+      
+      <Separator prefWidth="200.0" />
+      
+      <CheckBox fx:id="cbModeEdition" mnemonicParsing="false" text="Activer le mode édition" />
+      
+      <VBox fx:id="zoneEdition" alignment="TOP_CENTER" spacing="8.0" disable="true">
+         <children>
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <RadioButton fx:id="rbNoir" mnemonicParsing="false" selected="true" text="Noir">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="groupeEquipe" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="rbBlanc" mnemonicParsing="false" text="Blanc" toggleGroup="$groupeEquipe" />
+               </children>
+            </HBox>
+            
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <RadioButton fx:id="rbAnneau" mnemonicParsing="false" selected="true" text="Anneau">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="groupeElement" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="rbPion" mnemonicParsing="false" text="Pion" toggleGroup="$groupeElement" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      
+      <Separator prefWidth="200.0" />
+      
+      <Label text="Couleurs des cases" style="-fx-font-weight: bold;" />
+      
+      <VBox spacing="6.0" alignment="CENTER_LEFT">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <ColorPicker fx:id="cpCaseType1">
+                     <value>
+                        <Color red="0.75" green="0.75" blue="0.75" /> </value>
+                  </ColorPicker>
+                  <Label text="Type 1" />
+               </children>
+            </HBox>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <ColorPicker fx:id="cpCaseType2">
+                     <value>
+                        <Color red="0.4" green="0.4" blue="0.4" /> </value>
+                  </ColorPicker>
+                  <Label text="Type 2" />
+               </children>
+            </HBox>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <ColorPicker fx:id="cpCaseType3">
+                     <value>
+                        <Color red="0.9" green="0.9" blue="0.9" /> </value>
+                  </ColorPicker>
+                  <Label text="Type 3" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets left="20.0" />
+         </padding>
+      </VBox>
+      
+      <Separator prefWidth="200.0" />
+      
+      <Label text="Coordonnées" style="-fx-font-weight: bold;" />
+      <CheckBox fx:id="cbAfficherCoordonnees" mnemonicParsing="false" selected="true" text="Afficher dans les cases" />
+      
+      <ListView fx:id="lvModeAffichage" prefHeight="65.0" prefWidth="235.0">
+         <VBox.margin>
+            <Insets left="15.0" right="15.0" />
+         </VBox.margin>
+      </ListView>
+      
+      <Separator prefWidth="200.0" />
+      
+      <Label text="Épaisseur des bordures" style="-fx-font-weight: bold;" />
+      <HBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Slider fx:id="sliderBordures" min="1.0" max="5.0" value="1.0" majorTickUnit="1.0" minorTickCount="0" showTickMarks="true" showTickLabels="true" snapToTicks="true" prefWidth="200.0" />
+         </children>
+      </HBox>
+      
+   </children>
+   <padding>
+      <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+   </padding>
+</VBox>
