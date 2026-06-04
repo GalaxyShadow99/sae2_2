@@ -21,7 +21,7 @@
     <right>
         <fx:include source=""></fx:include>
     </right>
-    <left>
-        <fx:include source=""></fx:include>
-    </left>
+    <bottom>
+        <fx:include source="bas.fxml"></fx:include>
+    </bottom>
 </BorderPane>

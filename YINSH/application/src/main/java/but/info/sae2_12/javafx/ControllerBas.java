@@ -27,7 +27,7 @@ public class ControllerBas {
     }
 
     private void configurerBindings() {
-        Model modele = mainController.getModele();
+        Model modele = mainController.getModel();
 
         // si modèle change d'état alors on cnage tout les Lables, car pas possible de faire des binds
         modele.currentStateProperty().addListener((observable, oldState, newState) -> {
