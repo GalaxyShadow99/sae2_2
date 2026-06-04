@@ -24,7 +24,8 @@ public class App extends Application {
     	MainController mc = new MainController();
     	fxmlLoader.setController(mc);
     	
-        scene = new Scene(fxmlLoader.load(), 1200,900);
+        scene = new Scene(fxmlLoader.load(), 1250,830);
+        stage.setResizable(false);
         stage.setScene(scene);
         stage.setTitle("");
         stage.show();
