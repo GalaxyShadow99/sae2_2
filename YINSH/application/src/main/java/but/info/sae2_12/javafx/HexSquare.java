@@ -15,7 +15,7 @@ public class HexSquare extends Polygon {
 
     private Color couleurDeBase; 
     private Coordinate coor;
-    private Shape forme; // represetne Pawn, Ring, ou Circle
+    private Shape forme; // représente Pawn, Ring, ou Circle
     private Label label;
     private MainController mainController;
 
@@ -25,6 +25,8 @@ public class HexSquare extends Polygon {
         this.mainController = mainController;
 
         this.setFill(couleurDeBase);
+        this.setStroke(Color.BLACK);
+        this.strokeWidthProperty().bind(mainController.epaisseurBorduresProperty());
 
         Point centre = coor.to2DCoordinate();
         double centerX = centre.x();
@@ -40,13 +42,24 @@ public class HexSquare extends Polygon {
         );
 
         this.label = new Label(coor.toString());
+        
+        mainController.modeAffichageProperty().addListener((obs, oldMode, newMode) -> {
+            if ("Cubique".equals(newMode)) {
+                this.label.setText(this.coor.toString()); 
+            } else {
+                this.label.setText(this.coor.to2DCoordinate().toString());
+            }
+        });
+        // Positionnement centre 
+        this.label.setLayoutX(centerX - 10);
+        this.label.setLayoutY(centerY - 5);
 
         configurerEvenements();
     }
 
     private void configurerEvenements() {
         this.setOnMouseClicked(event -> {
-            InteractionMode modeActuel = mainController.interactionModeProperty().get();
+            InteractionMode modeActuel = mainController.getInteractionMode();
             if (modeActuel != null) {
                 modeActuel.handleClick(event, this);
             }
@@ -55,7 +68,7 @@ public class HexSquare extends Polygon {
         this.setOnMouseEntered(event -> {
             this.setFill(couleurDeBase.brighter());
             
-            InteractionMode modeActuel = mainController.interactionModeProperty().get();
+            InteractionMode modeActuel = mainController.getInteractionMode();
             if (modeActuel != null) {
                 modeActuel.entered(event, this);
             }
@@ -64,14 +77,14 @@ public class HexSquare extends Polygon {
         this.setOnMouseExited(event -> {
             this.setFill(couleurDeBase);
             
-            InteractionMode modeActuel = mainController.interactionModeProperty().get();
+            InteractionMode modeActuel = mainController.getInteractionMode();
             if (modeActuel != null) {
                 modeActuel.exited(event, this);
             }
         });
     }
 
-   public Coordinate getCoordinate() {
+    public Coordinate getCoordinate() {
         return this.coor;
     }
 

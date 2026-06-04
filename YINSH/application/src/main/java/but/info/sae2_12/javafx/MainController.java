@@ -7,9 +7,11 @@ import javafx.beans.binding.Binding;
 import javafx.beans.binding.Bindings;
 import but.info.sae2_12.model.state.IState;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ObjectPropertyBase;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -38,6 +40,9 @@ public class MainController implements Initializable {
 
     private Model model;
 
+    private final DoubleProperty epaisseurBordures = new SimpleDoubleProperty(1.0); 
+    private final BooleanProperty afficherCoordonnees = new SimpleBooleanProperty(false); 
+    private final ObjectProperty<String> modeAffichage = new SimpleObjectProperty<>("Cubique"); 
     private final ObjectProperty<Color> couleurType1 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType2 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType3 = new SimpleObjectProperty<>();
@@ -89,17 +94,33 @@ public class MainController implements Initializable {
     public Model getModel(){
         return model;
     }
-
+    
     public void changerVisibiliteCoordonnees(boolean visible) {
-        // Code pour masquer/afficher les labels des HexSquare
+        this.afficherCoordonnees.set(visible);
     }
-
+    
     public void passerAffichageEnCubique() {
-        // Code pour changer le texte des labels en format Cube
+        this.modeAffichage.set("Cubique");
     }
-
+    
     public void passerAffichageEn2D() {
-        // Code pour changer le texte des labels en format 2D
+        this.modeAffichage.set("2D");
+    }
+    
+    public InteractionMode getInteractionMode() {
+		return this.interactionMode;
+	}
+    
+    public DoubleProperty epaisseurBorduresProperty() {
+        return this.epaisseurBordures;
     }
 
+    public BooleanProperty afficherCoordonneesProperty() { 
+    	return afficherCoordonnees; 
+	}
+    
+    public ObjectProperty<String> modeAffichageProperty() {
+    	return modeAffichage; 
+    }
+    
 }
