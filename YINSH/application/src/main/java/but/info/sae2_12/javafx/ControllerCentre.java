@@ -1,7 +1,11 @@
 package but.info.sae2_12.javafx;
+import but.info.sae2_12.AI.MiniMax;
+import but.info.sae2_12.AI.MinimaxAI;
+import but.info.sae2_12.model.actions.Action;
+import but.info.sae2_12.model.state.IState;
 import coordinates.Coordinate;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
@@ -53,5 +57,6 @@ public class ControllerCentre {
     public HexSquare getHexSquare(Coordinate coor) {
         return hexSquares.get(coor);
     }
+
 }
 

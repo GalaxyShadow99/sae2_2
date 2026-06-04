@@ -15,6 +15,11 @@ public enum Team {
         return color;
     }
 
+    public static Team fromString(String string){
+        if(string.equals("White"))return WHITE;
+        else{return BLACK;}
+    }
+
     public Team other() {
         return (this == BLACK) ? WHITE : BLACK;
     }

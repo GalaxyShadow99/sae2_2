@@ -46,7 +46,7 @@ public class HexSquare extends Polygon {
 
     private void configurerEvenements() {
         this.setOnMouseClicked(event -> {
-            InteractionMode modeActuel = mainController.interactionModeProperty().get();
+            InteractionMode modeActuel = mainController.getInteractionMode();
             if (modeActuel != null) {
                 modeActuel.handleClick(event, this);
             }
@@ -55,7 +55,7 @@ public class HexSquare extends Polygon {
         this.setOnMouseEntered(event -> {
             this.setFill(couleurDeBase.brighter());
             
-            InteractionMode modeActuel = mainController.interactionModeProperty().get();
+            InteractionMode modeActuel = mainController.getInteractionMode();
             if (modeActuel != null) {
                 modeActuel.entered(event, this);
             }
@@ -64,7 +64,7 @@ public class HexSquare extends Polygon {
         this.setOnMouseExited(event -> {
             this.setFill(couleurDeBase);
             
-            InteractionMode modeActuel = mainController.interactionModeProperty().get();
+            InteractionMode modeActuel = mainController.getInteractionMode();
             if (modeActuel != null) {
                 modeActuel.exited(event, this);
             }

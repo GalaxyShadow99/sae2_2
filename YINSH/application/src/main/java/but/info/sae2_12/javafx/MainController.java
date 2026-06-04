@@ -71,18 +71,18 @@ public class MainController implements Initializable {
 
     private void updateInteractionMode() {
         if (controllerJeu.getEdition()) {
-            this.interactionMode = new EditionMode(this);
+            this.interactionMode = new EditionMode();
             controllerBas.changeLabelMode("Edition");
         } else if (model != null && !model.getPawnsLines().isEmpty()) {
-            this.interactionMode = new RemoveLineMode(this);
+            this.interactionMode = new RemoveLineMode();
             controllerBas.changeLabelMode("Retirer ligne");
         } else {
-            this.interactionMode = new NormalMode(this);
+            this.interactionMode = new NormalMode();
             controllerBas.changeLabelMode("Normal");
         }
     }
 
-    public boolean winnerPopUp(Boolean winner) {
+    public void winnerPopUp(Boolean winner) {
         if (winner) {
             Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION, "Winner", ButtonType.OK);
             winnerPopUp.setTitle("Gagnant de la partie");
@@ -93,7 +93,6 @@ public class MainController implements Initializable {
             }
             winnerPopUp.showAndWait();
         }
-        return false;
     }
 
     public Model getModel() {

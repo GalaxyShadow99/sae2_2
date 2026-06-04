@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="310.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="435.0" prefWidth="310.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
 
         <Label layoutX="17.0" layoutY="34.0" text="Nombre d'anneau">
       <VBox.margin>
@@ -54,11 +55,21 @@
       <VBox.margin>
          <Insets bottom="10.0" left="10.0" right="10.0" top="5.0" />
       </VBox.margin></TextField>
+   <Label text="Team de l'IA">
+      <VBox.margin>
+         <Insets left="10.0" top="5.0" />
+      </VBox.margin>
+   </Label>
+   <ChoiceBox prefHeight="26.0" prefWidth="315.0" fx:id="team">
+      <VBox.margin>
+         <Insets bottom="10.0" left="10.0" right="10.0" top="5.0" />
+      </VBox.margin>
+   </ChoiceBox>
         <ProgressBar layoutX="6.0" layoutY="311.0" prefHeight="31.0" prefWidth="299.0" progress="0.5" style="-fx-control-inner-background: white; -fx-accent: black;">
       <opaqueInsets>
          <Insets />
       </opaqueInsets>
       <VBox.margin>
-         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
       </VBox.margin></ProgressBar>
 </VBox>

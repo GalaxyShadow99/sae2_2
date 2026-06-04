@@ -42,27 +42,27 @@ public class MiniMax {
     /**
      * Nombre d'anneaux initiaux par équipe.
      */
-    private static final SimpleIntegerProperty INITIAL_RINGS = new SimpleIntegerProperty(5);
+    public static final SimpleDoubleProperty INITIAL_RINGS = new SimpleDoubleProperty(5);
 
     /**
      * Score absolu pour une fin de partie.
      */
-    private static final SimpleDoubleProperty WIN_SCORE =  new SimpleDoubleProperty(100_000.0);
+    public static final SimpleDoubleProperty WIN_SCORE =  new SimpleDoubleProperty(100_000.0);
 
     /**
      * Poids d'un anneau retiré.
      */
-    private static final SimpleDoubleProperty RING_REMOVED_WEIGHT = new SimpleDoubleProperty(1_000.0);
+    public static final SimpleDoubleProperty RING_REMOVED_WEIGHT = new SimpleDoubleProperty(1_000.0);
 
     /**
      * Poids d'un pion sur le plateau.
      */
-    private static final SimpleDoubleProperty PAWN_WEIGHT = new SimpleDoubleProperty(10.0);
+    public static final SimpleDoubleProperty PAWN_WEIGHT = new SimpleDoubleProperty(10.0);
 
     /**
      * Poids d'une quasi-ligne (4 pions alignés).
      */
-    private static final SimpleDoubleProperty NEAR_LINE_WEIGHT = new SimpleDoubleProperty(50.0);
+    public static final SimpleDoubleProperty NEAR_LINE_WEIGHT = new SimpleDoubleProperty(50.0);
 
     /**
      * Recherche le meilleur coup possible depuis l'état fourni pour l'équipe donnée.

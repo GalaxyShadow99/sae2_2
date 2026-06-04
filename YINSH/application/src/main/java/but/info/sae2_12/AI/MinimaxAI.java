@@ -15,7 +15,7 @@ public class MinimaxAI implements AI {
     private final int depth;
 
     /** Équipe de l'IA. */
-    private final Team aiTeam;
+    public final Team aiTeam;
 
     /** Algorithme Minimax sous-jacent. */
     private final MiniMax miniMax;
