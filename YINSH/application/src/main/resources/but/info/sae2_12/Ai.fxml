@@ -46,13 +46,6 @@
          <VBox.margin><Insets bottom="10.0" left="10.0" right="10.0" top="5.0" /></VBox.margin>
       </TextField>
 
-      <Label text="Team de l'IA">
-         <VBox.margin><Insets left="10.0" top="5.0" /></VBox.margin>
-      </Label>
-      <ChoiceBox fx:id="team" prefWidth="315.0">
-         <VBox.margin><Insets bottom="10.0" left="10.0" right="10.0" top="5.0" /></VBox.margin>
-      </ChoiceBox>
-
       <Button fx:id="MeilleurCoup" mnemonicParsing="false" onAction="#onMeilleurCoup" prefWidth="290.0" text="Calculer le meilleur coup">
          <VBox.margin><Insets bottom="10.0" left="10.0" right="10.0" top="5.0" /></VBox.margin>
       </Button>

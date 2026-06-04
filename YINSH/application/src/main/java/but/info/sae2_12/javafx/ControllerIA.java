@@ -18,7 +18,6 @@ public class ControllerIA {
     @FXML private TextField Pion;
     @FXML private ProgressBar progressBarEval;
     @FXML private Button MeilleurCoup;
-    @FXML private ChoiceBox<String> team;
 
     private MainController mainController;
     private final MiniMax miniMax = new MiniMax();
@@ -30,20 +29,13 @@ public class ControllerIA {
     }
     @FXML
     public void initialize() {
-        team.getItems().add("White");
-        team.getItems().add("Black");
-        // Valeurs par défaut tirées de MiniMax
+
         Anneau.setText("5");
         Victoire.setText("100000");
         LigneDe4.setText("50");
         AnneauRetire.setText("1000");
         Pion.setText("10");
 
-        Anneau.setOnAction(e -> applyWeights());
-        Victoire.setOnAction(e -> applyWeights());
-        LigneDe4.setOnAction(e -> applyWeights());
-        AnneauRetire.setOnAction(e -> applyWeights());
-        Pion.setOnAction(e -> applyWeights());
     }
 
     private void applyWeights() {
@@ -53,6 +45,7 @@ public class ControllerIA {
             MiniMax.NEAR_LINE_WEIGHT.set(parseOrDefault(LigneDe4, 50));
             MiniMax.RING_REMOVED_WEIGHT.set(parseOrDefault(AnneauRetire, 1000));
             MiniMax.PAWN_WEIGHT.set(parseOrDefault(Pion, 10));
+            System.out.println(MiniMax.WIN_SCORE);
         } catch (NumberFormatException e) {
             showAlert("Valeur invalide");
         }
@@ -69,13 +62,14 @@ public class ControllerIA {
         double aiScore = miniMax.evaluate(state, ai.getAiTeam());
         double opponentScore = miniMax.evaluate(state, ai.getAiTeam().other());
         double total = Math.abs(aiScore) + Math.abs(opponentScore);
-        double normalized = (total == 0) ? 0.5 : (aiScore / total);
-        normalized = Math.max(0.0, Math.min(1.0, normalized));
+        double moy = (total == 0) ? 0.5 : (aiScore / total);
+        moy = Math.max(0.0, Math.min(1.0, moy));
 
-        progressBarEval.setProgress(normalized);
+        progressBarEval.setProgress(moy);
     }
     @FXML
     private void onMeilleurCoup() {
+        applyWeights();
         IState state = mainController.getModel().getCurrentState();
         if (state == null) return;
 

@@ -8,6 +8,7 @@ import but.info.sae2_12.model.tokens.Token;
 import coordinates.Coordinate;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -39,12 +40,15 @@ public class ControllerCentre {
     }
 
     private void creerTerrain(){
+        terrain.getChildren().clear();
+        hexSquares.clear();
         Map<Coordinate, ?> plateau = mainController.getModel().getBoard();
 
-        int i = 0;
         for (Coordinate coor : plateau.keySet()){
-            int type = i % 3;
-            i++;
+            int px = (int) coor.to2DCoordinate().x();
+            int py = (int) coor.to2DCoordinate().y();
+            int type = (px % 3 + 3) % 3;
+            if (type < 0) type += 3;
 
             Color couleurInitiale = switch (type) {
                 case 0 -> mainController.couleurType1Property().get();
@@ -121,5 +125,9 @@ public class ControllerCentre {
     }
     public HexSquare getHexSquare(Coordinate coor) {
         return hexSquares.get(coor);
+    }
+
+    public void updateProgressBar(MouseEvent mouseEvent) {
+        mainController.AiController.updateProgressBar();
     }
 }
