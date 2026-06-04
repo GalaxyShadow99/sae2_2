@@ -4,12 +4,16 @@ import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
 import but.info.sae2_12.model.tokens.Ring;
 import coordinates.Coordinate;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 
+import java.util.HashSet;
 import java.util.Set;
 
 public class NormalMode extends InteractionMode {
+
 
     private MainController mainController;
     
@@ -23,6 +27,7 @@ public class NormalMode extends InteractionMode {
 
     @Override
     public void handleClick(MouseEvent event, HexSquare hexSquare) {
+        try{
         Model model = mainController.getModel();
         Coordinate clicCoord = hexSquare.getCoordinate();
         Team joueurCourant = model.getTurn();
@@ -33,7 +38,7 @@ public class NormalMode extends InteractionMode {
             if (token instanceof Ring && token.getTeam() == joueurCourant) {
                 anneauSelectionne = clicCoord;
                 deplacementsPossibles = model.movesFrom(clicCoord);
-                
+                mainController.CentreController.formMoveAvailable(deplacementsPossibles);
                 caseSelectionnee = hexSquare;
                 caseSelectionnee.setStroke(Color.RED);
                 caseSelectionnee.setStrokeWidth(3);
@@ -48,7 +53,6 @@ public class NormalMode extends InteractionMode {
                     model.moveRing(anneauSelectionne, clicCoord);
                     annulerSelection();
                 } catch (Exception e) {
-                    System.err.println("Mouvement invalide : " + e.getMessage());
                     annulerSelection();
                 }
             }
@@ -66,6 +70,10 @@ public class NormalMode extends InteractionMode {
                     annulerSelection(); 
                 }
             }
+        }}
+        catch (RuntimeException e){
+            Alert alert= new Alert(Alert.AlertType.INFORMATION,"pas possible", ButtonType.OK);
+            alert.setContentText("Move not possible");
         }
     }
 

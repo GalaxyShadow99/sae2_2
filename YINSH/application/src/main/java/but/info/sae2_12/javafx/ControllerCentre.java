@@ -15,6 +15,7 @@ import javafx.scene.shape.Circle;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class ControllerCentre {
     @FXML
@@ -77,6 +78,7 @@ public class ControllerCentre {
             Label label = hex.getLabel();
             label.setLayoutX(hex.getPoints().get(0));
             label.setLayoutY(hex.getPoints().get(1));
+            label.setMouseTransparent(true);
             terrain.getChildren().add(label);
         }
     }
@@ -130,4 +132,32 @@ public class ControllerCentre {
     public void updateProgressBar(MouseEvent mouseEvent) {
         mainController.updateProgressBar();
     }
+    public void formMoveAvailableReverse(Set<Coordinate> list){
+        for(Coordinate coor : list){
+            HexSquare hs = getHexSquare(coor);
+            terrain.getChildren().remove(hs.getForme());
+            hs.setForme(null);
+
+        }
+    }
+    public void formMoveAvailable(Set<Coordinate> list){
+
+        double espacementX = 60.0 / 2.0;
+        double espacementY = 60.0 * 0.75;  // valeur manuelle pour essayer de centrer plateau !
+        double offsetX = 70.0;
+        double offsetY = 100.0;
+        for(Coordinate coor : list){
+            HexSquare hs = getHexSquare(coor);
+            double centerX = (coor.to2DCoordinate().x() * espacementX) + offsetX;
+            double centerY = (coor.to2DCoordinate().y() * espacementY) + offsetY;
+            Circle nouvelleForme = new Circle(centerX, centerY, 22);
+            nouvelleForme.setFill(Color.TRANSPARENT);
+            nouvelleForme.setStroke(Color.ORANGE);
+            nouvelleForme.setStrokeWidth(6);
+            nouvelleForme.setMouseTransparent(true);
+            hs.setForme(nouvelleForme);
+            terrain.getChildren().add(nouvelleForme);
+        }
+    }
+
 }
