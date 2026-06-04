@@ -2,6 +2,7 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Team;
 import but.info.sae2_12.model.state.IState;
+import but.info.sae2_12.model.state.State;
 import but.info.sae2_12.model.tokens.Pawn;
 import but.info.sae2_12.model.tokens.Ring;
 import but.info.sae2_12.model.tokens.Token;
@@ -35,10 +36,14 @@ public class MenuController {
     public void sauveSous() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Sauvegarder la partie");
-        fileChooser.getExtensionFilters().add( new FileChooser.ExtensionFilter("Fichier YINSH (*.yns)", "*.yns")
-        );
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Fichier YINSH (*.yns)", "*.yns"));
+        
         File fichier = fileChooser.showSaveDialog(new Stage());
         if (fichier == null) return;
+
+        if (!fichier.getName().toLowerCase().endsWith(".yns")) {
+            fichier = new File(fichier.getAbsolutePath() + ".yns");
+        }
 
         IState state = mainController.getModel().getCurrentState();
 
@@ -65,12 +70,13 @@ public class MenuController {
         }
     }
 
+    /* ce fut sacrément long ça */
+    
     @FXML
     public void charge() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Charger une partie");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Fichier YINSH (*.yns)", "*.yns")
-        );
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Fichier YINSH (*.yns)", "*.yns"));
         File fichier = fileChooser.showOpenDialog(new Stage());
         if (fichier == null) return;
 
@@ -84,27 +90,38 @@ public class MenuController {
             String tourLigne = reader.readLine();
             Team tour = "B".equals(tourLigne) ? Team.BLACK : Team.WHITE;
 
-
             Map<Coordinate, Token> board = new HashMap<>();
 
             IState etatVide = mainController.getModel().getCurrentState();
             for (Coordinate c : etatVide.board().keySet()) {
                 board.put(c, null);
             }
+            
             String ligne;
             while ((ligne = reader.readLine()) != null) {
                 if (ligne.isBlank()) continue;
 
-                String[] parties = ligne.split(" ");
+                int indexCrochet = ligne.indexOf(']');
+                if (indexCrochet == -1) continue;
 
-                Coordinate coord = trouverCoordonnee(etatVide, parties[0]);
+                String coordStr = ligne.substring(0, indexCrochet + 1); // Ex: "[2, 3]"
+                String[] parties = ligne.substring(indexCrochet + 2).trim().split(" "); // Ex: ["RING", "BLACK"]
+
+                Coordinate coord = trouverCoordonnee(etatVide, coordStr);
                 if (coord == null) continue;
 
-                Team team = "BLACK".equals(parties[2]) ? Team.BLACK : Team.WHITE;
-                Token token = "RING".equals(parties[1]) ? new Ring(team) : new Pawn(team);
+                Team team = "BLACK".equals(parties[1]) ? Team.BLACK : Team.WHITE;
+                Token token = "RING".equals(parties[0]) ? new Ring(team) : new Pawn(team);
                 board.put(coord, token);
             }
-            // A completé
+            
+            State nouvelEtat = new State(
+                board, 
+                tour, 
+                but.info.sae2_12.model.state.IState.getPawnsLines(board)
+            );
+            
+            mainController.getModel().currentStateProperty().set(nouvelEtat);
 
         } catch (IOException e) {
             showErreur("Erreur lors du chargement : " + e.getMessage());
