@@ -11,8 +11,6 @@ public class ControllerBas {
     @FXML
     private Label joueurActuel;
     @FXML
-    private Label phaseActuelle;
-    @FXML
     private Label modeActuel;
     @FXML
     private Label anneauxNoir;

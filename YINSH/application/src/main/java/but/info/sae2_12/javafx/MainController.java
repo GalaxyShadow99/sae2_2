@@ -59,7 +59,7 @@ public class MainController implements Initializable {
         winner.bind(model.getWinner());
         winner.addListener((observable, oldValue, newValue) -> {
             if (newValue) {
-                winnerPopUp(newValue);
+                winnerPopUp(true);
             }
         });
         
