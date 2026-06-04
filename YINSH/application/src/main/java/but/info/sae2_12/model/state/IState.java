@@ -53,6 +53,8 @@ public interface IState {
      */
     Map<Team, List<Coordinate>> rings();
 
+    Team winner();
+
     List<Set<Coordinate>> getLines();
 
     Team turn();

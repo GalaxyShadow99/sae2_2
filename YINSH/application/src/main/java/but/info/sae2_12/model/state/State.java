@@ -183,6 +183,7 @@ public record State(Map<Coordinate, Token> board,
      *
      * @return The actual winner if one exists, null otherwise.
      */
+    @Override
     public Team winner() {
         Map<Team, List<Coordinate>> rings = rings();
 
