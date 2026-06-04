@@ -2,7 +2,8 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
-import javafx.beans.binding.Bindings;
+import but.info.sae2_12.model.factory.FactoryDoubled;
+import but.info.sae2_12.model.state.IState;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -19,24 +20,19 @@ import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
 
-    @FXML
-    private ControllerBas controllerBas;
-    @FXML
-    private MenuController controllerMenu;
-    @FXML
-    private ControllerIA controllerIA;
-    @FXML
-    private ControllerJeu controllerJeu;
-    @FXML
-    private ControllerCentre controllerCentre;
-
+    // Noms calqués sur les fx:id de ton Main.fxml
+    @FXML private ControllerBas BasController;         
+    @FXML private MenuController MenuController;       
+    @FXML private ControllerIA AiController;           
+    @FXML private ControllerJeu JeuController;         
+    @FXML private ControllerCentre CentreController;   
+    
     private BooleanProperty winner = new SimpleBooleanProperty(false);
     private Model model;
 
     private InteractionMode interactionMode;
     
     private final DoubleProperty epaisseurBordures = new SimpleDoubleProperty(1.0);
-
     private final BooleanProperty afficherCoordonnees = new SimpleBooleanProperty(false);
     private final ObjectProperty<String> modeAffichage = new SimpleObjectProperty<>("Cubique");
 
@@ -50,11 +46,15 @@ public class MainController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        controllerBas.setMainController(this);
-        controllerCentre.setMainController(this);
-        controllerIA.setMainController(this);
-        controllerJeu.setMainController(this);
-        controllerMenu.setMainController(this);
+        FactoryDoubled f = new FactoryDoubled();
+        IState etatInitial = f.doubleLineStateTest();
+        this.model = new Model(etatInitial);
+
+        BasController.setMainController(this);
+        CentreController.setMainController(this);
+        AiController.setMainController(this);
+        JeuController.setMainController(this);
+        MenuController.setMainController(this);
 
         winner.bind(model.getWinner());
         winner.addListener((observable, oldValue, newValue) -> {
@@ -62,27 +62,31 @@ public class MainController implements Initializable {
                 winnerPopUp(newValue);
             }
         });
-
-        Bindings.createObjectBinding(() -> changeModeInteraction(),interactionMode);
+        
+        model.currentStateProperty().addListener((obs, oldState, newState) -> changeModeInteraction());
+        JeuController.editionProperty().addListener((obs, oldVal, newVal) -> changeModeInteraction());
+        
+        changeModeInteraction();
     }
 
+    // TA FONCTION INTACTE
     private Object changeModeInteraction() {
-        if(controllerJeu.getEdition()){
+        if(JeuController.getEdition()){
             interactionMode = new EditionMode();
-            controllerBas.changeLabelMode("Edition");
+            BasController.changeLabelMode("Edition");
         }else if(!model.getPawnsLines().isEmpty()){
             interactionMode = new RemoveLineMode();
-            controllerBas.changeLabelMode("Retirer ligne");
+            BasController.changeLabelMode("Retirer ligne");
         }else {
             interactionMode = new NormalMode();
-            controllerBas.changeLabelMode("Normal");
+            BasController.changeLabelMode("Normal");
         }
         return null;
     }
 
-    public boolean winnerPopUp(Boolean winner){
-        if(winner){
-            Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION,"Winner", ButtonType.OK);
+    public boolean winnerPopUp(Boolean winner) {
+        if (winner) {
+            Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION, "Winner", ButtonType.OK);
             winnerPopUp.setTitle("Gagnant de la partie");
             if (model.getCurrentState().winner() == Team.BLACK) {
                 winnerPopUp.setContentText("Victoire de BLACK");
@@ -94,7 +98,7 @@ public class MainController implements Initializable {
         return false;
     }
 
-    public Model getModel(){
+    public Model getModel() {
         return model;
     }
 
@@ -111,19 +115,18 @@ public class MainController implements Initializable {
     }
 
     public InteractionMode getInteractionMode() {
-		return this.interactionMode;
-	}
+        return this.interactionMode;
+    }
 
     public DoubleProperty epaisseurBorduresProperty() {
         return this.epaisseurBordures;
     }
 
     public BooleanProperty afficherCoordonneesProperty() {
-    	return afficherCoordonnees;
-	}
-
-    public ObjectProperty<String> modeAffichageProperty() {
-    	return modeAffichage;
+        return afficherCoordonnees;
     }
 
+    public ObjectProperty<String> modeAffichageProperty() {
+        return modeAffichage;
+    }
 }

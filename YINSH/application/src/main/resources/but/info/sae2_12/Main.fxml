@@ -1,25 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.BorderPane?>
 
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane prefHeight="750.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" >
     <top>
-        <fx:include fx:id="menu" source="Menu.fxml"/>
+        <fx:include fx:id="Menu" source="Menu.fxml"/>
     </top>
-    <center>
-        <fx:include fx:id="centre" source="centre.fxml"/>
-    </center>
     <left>
-        <fx:include fx:id="ia" source="Ai.fxml"/>
+        <fx:include fx:id="Ai" source="Ai.fxml"/>
     </left>
+    <center>
+        <fx:include fx:id="Centre" source="centre.fxml"/>
+    </center>
     <right>
-        <fx:include fx:id="jeu" source="jeu.fxml"/>
+        <fx:include fx:id="Jeu" source="jeu.fxml"/>
     </right>
     <bottom>
         <fx:include fx:id="Bas" source="bas.fxml"/>

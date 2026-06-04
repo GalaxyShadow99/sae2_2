@@ -5,71 +5,49 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.HBox?>
 
-<HBox alignment="CENTER_LEFT" spacing="5.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="but.info.sae2_12.javafx.ControllerBas">
+<HBox alignment="CENTER_LEFT" spacing="5.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="but.info.sae2_12.javafx.ControllerBas">
    <children>
-      
       <Label style="-fx-font-weight: bold;" text="Joueur : ">
-         <HBox.margin>
-            <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="10.0" right="5.0" top="10.0" /></HBox.margin>
       </Label>
       <Label fx:id="joueurActuel" text=".">
-         <HBox.margin>
-            <Insets bottom="10.0" left="0.0" right="10.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="0.0" right="10.0" top="10.0" /></HBox.margin>
       </Label>
       
       <Separator orientation="VERTICAL" prefHeight="25.0" prefWidth="10.0" />
       
       <Label style="-fx-font-weight: bold;" text="Phase :">
-         <HBox.margin>
-            <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="10.0" right="5.0" top="10.0" /></HBox.margin>
       </Label>
       <Label fx:id="phaseActuelle" text=".">
-         <HBox.margin>
-            <Insets bottom="10.0" left="0.0" right="10.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="0.0" right="10.0" top="10.0" /></HBox.margin>
       </Label>
       
       <Separator orientation="VERTICAL" prefHeight="25.0" prefWidth="10.0" />
       
       <Label style="-fx-font-weight: bold;" text="Mode :">
-         <HBox.margin>
-            <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="10.0" right="5.0" top="10.0" /></HBox.margin>
       </Label>
       <Label fx:id="modeActuel" text=".">
-         <HBox.margin>
-            <Insets bottom="10.0" left="0.0" right="10.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="0.0" right="10.0" top="10.0" /></HBox.margin>
       </Label>
       
       <Separator orientation="VERTICAL" prefHeight="25.0" prefWidth="10.0" />
       
       <Label style="-fx-font-weight: bold;" text="Noir :">
-         <HBox.margin>
-            <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="10.0" right="5.0" top="10.0" /></HBox.margin>
       </Label>
       <Label fx:id="anneauxNoir" text="0">
-         <HBox.margin>
-            <Insets bottom="10.0" left="0.0" right="2.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="0.0" right="2.0" top="10.0" /></HBox.margin>
       </Label>
       
       <Separator orientation="VERTICAL" prefHeight="25.0" prefWidth="10.0" />
       
       <Label style="-fx-font-weight: bold;" text="Blanc :">
-         <HBox.margin>
-            <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="10.0" right="5.0" top="10.0" /></HBox.margin>
       </Label>
       <Label fx:id="anneauxBlanc" text="0">
-         <HBox.margin>
-            <Insets bottom="10.0" left="0.0" right="2.0" top="10.0" />
-         </HBox.margin>
+         <HBox.margin><Insets bottom="10.0" left="0.0" right="2.0" top="10.0" /></HBox.margin>
       </Label>
-
    </children>
 </HBox>

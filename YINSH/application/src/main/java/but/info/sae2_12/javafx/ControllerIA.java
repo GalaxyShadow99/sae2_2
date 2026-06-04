@@ -11,8 +11,7 @@ import javafx.scene.control.*;
 
 public class ControllerIA {
 
-    @FXML
-    private TextField Anneau;
+    @FXML private TextField Anneau;
     @FXML private TextField Victoire;
     @FXML private TextField LigneDe4;
     @FXML private TextField AnneauRetire;
@@ -24,7 +23,7 @@ public class ControllerIA {
     private MainController mainController;
     private final MiniMax miniMax = new MiniMax();
 
-    private MinimaxAI ai = new MinimaxAI(Team.fromString(team.getValue()), 3);
+    private MinimaxAI ai = new MinimaxAI(Team.WHITE,3);
 
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
@@ -32,7 +31,7 @@ public class ControllerIA {
     @FXML
     public void initialize() {
         team.getItems().add("White");
-        team.getItems().add("Bkack");
+        team.getItems().add("Black");
         // Valeurs par défaut tirées de MiniMax
         Anneau.setText("5");
         Victoire.setText("100000");

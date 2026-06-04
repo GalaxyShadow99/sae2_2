@@ -157,4 +157,5 @@ public class ControllerJeu {
         lvModeAffichage.getItems().addAll("Cubique", "2D");
         lvModeAffichage.getSelectionModel().selectFirst(); 
     }
+
 }

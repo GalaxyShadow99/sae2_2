@@ -8,6 +8,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+import but.info.sae2_12.javafx.MainController;
+
 /**
  * JavaFX App
  * https://www.redblobgames.com/grids/hexagons/
@@ -18,18 +20,13 @@ public class App extends Application {
     public static String mode;
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("Main"), 640, 480);
+    	FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("Main.fxml"));
+    	MainController mc = new MainController();
+    	fxmlLoader.setController(mc);
+    	
+        scene = new Scene(fxmlLoader.load(), 1200,900);
         stage.setScene(scene);
         stage.show();
-    }
-
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-        return fxmlLoader.load();
     }
 
     public static void main(String[] args) {
