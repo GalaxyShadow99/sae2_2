@@ -128,6 +128,6 @@ public class ControllerCentre {
     }
 
     public void updateProgressBar(MouseEvent mouseEvent) {
-        mainController.AiController.updateProgressBar();
+        mainController.updateProgressBar();
     }
 }

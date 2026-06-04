@@ -129,4 +129,8 @@ public class MainController implements Initializable {
     public ObjectProperty<String> modeAffichageProperty() {
         return modeAffichage;
     }
+
+    public void updateProgressBar() {
+        AiController.updateProgressBar(model.getCurrentState());
+    }
 }

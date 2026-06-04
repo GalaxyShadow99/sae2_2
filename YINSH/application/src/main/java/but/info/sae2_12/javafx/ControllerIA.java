@@ -58,7 +58,7 @@ public class ControllerIA {
             return defaultValue;
         }
     }
-    private void updateProgressBar(IState state) {
+    public void updateProgressBar(IState state) {
         double aiScore = miniMax.evaluate(state, ai.getAiTeam());
         double opponentScore = miniMax.evaluate(state, ai.getAiTeam().other());
         double total = Math.abs(aiScore) + Math.abs(opponentScore);
@@ -87,9 +87,5 @@ public class ControllerIA {
         alert.setTitle(title);
         alert.setContentText("Veuillez entrer des nombres valides.");
         alert.showAndWait();
-    }
-    
-    public void updateProgressBar() {
-    	
     }
 }
