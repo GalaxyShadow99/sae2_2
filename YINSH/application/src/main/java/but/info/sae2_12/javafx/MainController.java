@@ -78,7 +78,7 @@ public class MainController implements Initializable {
             interactionMode = new RemoveLineMode();
             BasController.changeLabelMode("Retirer ligne");
         }else {
-            interactionMode = new NormalMode();
+            interactionMode = new NormalMode(this);
             BasController.changeLabelMode("Normal");
         }
         return null;

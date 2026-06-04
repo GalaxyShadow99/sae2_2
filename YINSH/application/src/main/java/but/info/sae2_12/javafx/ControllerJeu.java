@@ -78,9 +78,10 @@ public class ControllerJeu {
     private void configurerActionsBoutons() {
         Model modele = mainController.getModel();
 
-        if(lvModeAffichage.getSelectionModel().getSelectedItem().toString().toLowerCase() != null) {
-        	System.out.println(lvModeAffichage.getSelectionModel().getSelectedItem().toString().toLowerCase());
-        };
+        
+        // if(lvModeAffichage.getSelectionModel().getSelectedItem().toString().toLowerCase() != null) {
+        //	System.out.println(lvModeAffichage.getSelectionModel().getSelectedItem().toString().toLowerCase());
+        // };
 
         
         btnPartieAleatoire.setOnAction(event -> {

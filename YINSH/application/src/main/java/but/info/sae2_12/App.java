@@ -25,9 +25,10 @@ public class App extends Application {
     	fxmlLoader.setController(mc);
     	
         scene = new Scene(fxmlLoader.load(), 1250,830);
+        // scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.setResizable(false);
         stage.setScene(scene);
-        stage.setTitle("");
+        stage.setTitle("YINSH Groupe 5 EK-PN-CT-DG");
         stage.show();
     }
 
