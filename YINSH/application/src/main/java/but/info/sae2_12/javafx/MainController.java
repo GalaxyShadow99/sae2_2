@@ -2,6 +2,7 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
+import javafx.beans.Observable;
 import javafx.beans.binding.Binding;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
@@ -40,6 +41,8 @@ public class MainController implements Initializable {
         controllerIA.setMainController(this);
         controllerJeu.setMainController(this);
         controllerMenu.setMainController(this);
+
+        winner.bind(model.getWinner());
 
         Bindings.createObjectBinding(() -> changeModeInteraction(),interactionMode);
     }

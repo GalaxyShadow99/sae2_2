@@ -7,7 +7,9 @@ import but.info.sae2_12.model.tokens.Pawn;
 import but.info.sae2_12.model.tokens.Token;
 import coordinates.Coordinate;
 import coordinates.Mode;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.value.ObservableValue;
 
 import java.util.List;
 import java.util.Map;
@@ -89,5 +91,9 @@ public class Model {
 
     public SimpleObjectProperty<IState> currentStateProperty() {
         return currentStateProperty;
+    }
+
+    public ObservableValue<? extends Boolean> getWinner(){
+        return new SimpleBooleanProperty(getCurrentState().winner() != null);
     }
 }
