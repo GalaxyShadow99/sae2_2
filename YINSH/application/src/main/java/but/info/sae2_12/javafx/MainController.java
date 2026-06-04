@@ -2,6 +2,8 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
+import javafx.beans.binding.Binding;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.fxml.FXML;
@@ -39,6 +41,21 @@ public class MainController implements Initializable {
         controllerJeu.setMainController(this);
         controllerMenu.setMainController(this);
 
+        Bindings.createObjectBinding(() -> changeModeInteraction(),interactionMode);
+    }
+
+    private Object changeModeInteraction() {
+        if(controllerJeu.getEdition()){
+            interactionMode = new EditionMode();
+            controllerBas.changeLabelMode("Edition");
+        }else if(!model.getPawnsLines().isEmpty()){
+            interactionMode = new RemoveLineMode();
+            controllerBas.changeLabelMode("Retirer ligne");
+        }else {
+            interactionMode = new NormalMode();
+            controllerBas.changeLabelMode("Normal");
+        }
+        return null;
     }
 
     public boolean winnerPopUp(Boolean winner){
