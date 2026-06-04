@@ -2,6 +2,9 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
+import javafx.beans.Observable;
+import javafx.beans.binding.Binding;
+import javafx.beans.binding.Bindings;
 import but.info.sae2_12.model.state.IState;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
@@ -42,7 +45,7 @@ public class MainController implements Initializable {
     public ObjectProperty<Color> couleurType1Property() { return couleurType1; }
     public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
     public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
-    
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         controllerBas.setMainController(this);
@@ -50,7 +53,24 @@ public class MainController implements Initializable {
         controllerIA.setMainController(this);
         controllerJeu.setMainController(this);
         controllerMenu.setMainController(this);
-        
+
+        winner.bind(model.getWinner());
+
+        Bindings.createObjectBinding(() -> changeModeInteraction(),interactionMode);
+    }
+
+    private Object changeModeInteraction() {
+        if(controllerJeu.getEdition()){
+            interactionMode = new EditionMode();
+            controllerBas.changeLabelMode("Edition");
+        }else if(!model.getPawnsLines().isEmpty()){
+            interactionMode = new RemoveLineMode();
+            controllerBas.changeLabelMode("Retirer ligne");
+        }else {
+            interactionMode = new NormalMode();
+            controllerBas.changeLabelMode("Normal");
+        }
+        return null;
     }
 
     public boolean winnerPopUp(Boolean winner){
@@ -69,7 +89,7 @@ public class MainController implements Initializable {
     public Model getModel(){
         return model;
     }
-    
+
     public void changerVisibiliteCoordonnees(boolean visible) {
         // Code pour masquer/afficher les labels des HexSquare
     }
@@ -81,5 +101,5 @@ public class MainController implements Initializable {
     public void passerAffichageEn2D() {
         // Code pour changer le texte des labels en format 2D
     }
-    
+
 }

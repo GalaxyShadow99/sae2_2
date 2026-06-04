@@ -38,22 +38,15 @@ public class ControllerBas {
             }
         });
 
-        // Écouteur mode d'interaction 
-        mainController.interactionModeProperty().addListener((observable, oldMode, newMode) -> {
-            if (newMode != null) {
-                modeActuel.setText(newMode.getClass().getSimpleName());
-            }
-        });
-
         // initialisations des val
         if (modele.getCurrentState() != null) {
             joueurActuel.setText(modele.getTurn().toString());
             anneauxNoir.setText(String.valueOf(modele.getRings(Team.BLACK).size()));
             anneauxBlanc.setText(String.valueOf(modele.getRings(Team.WHITE).size()));
         }
+    }
 
-        if (mainController.interactionModeProperty().get() != null) {
-            modeActuel.setText(mainController.interactionModeProperty().get().getClass().getSimpleName());
-        }
+    public void changeLabelMode(String string){
+        modeActuel.setText(string);
     }
 }
