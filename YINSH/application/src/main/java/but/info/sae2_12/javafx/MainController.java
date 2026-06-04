@@ -2,6 +2,7 @@ package but.info.sae2_12.javafx;
 
 import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -35,6 +36,10 @@ public class MainController implements Initializable {
     private InteractionMode interactionMode;
     
     private final DoubleProperty epaisseurBordures = new SimpleDoubleProperty(1.0);
+
+    private final BooleanProperty afficherCoordonnees = new SimpleBooleanProperty(false);
+    private final ObjectProperty<String> modeAffichage = new SimpleObjectProperty<>("Cubique");
+
     private final ObjectProperty<Color> couleurType1 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType2 = new SimpleObjectProperty<>();
     private final ObjectProperty<Color> couleurType3 = new SimpleObjectProperty<>();
@@ -42,11 +47,6 @@ public class MainController implements Initializable {
     public ObjectProperty<Color> couleurType1Property() { return couleurType1; }
     public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
     public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
-    public DoubleProperty epaisseurBorduresProperty() { return this.epaisseurBordures; }
-    
-    public InteractionMode getInteractionMode() {
-        return this.interactionMode;
-    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
