@@ -1,0 +1,47 @@
+.button {
+    -fx-background-color: #0081a7;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+}
+
+.button:hover {
+    -fx-background-color: #00afb9;
+}
+
+.button:pressed {
+    -fx-background-color: #006d8c;
+}
+
+/* CheckBox stylisees */
+.check-box {
+    -fx-text-fill: #333333;
+}
+
+.check-box .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #4f5b66;
+    -fx-border-radius: 4px;
+}
+
+.check-box:hover .box {
+    -fx-border-color: #00afb9;
+}
+
+/* ColorPicker et ComboBox */
+.color-picker, .combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #4f5b66;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.color-picker:hover, .combo-box:hover {
+    -fx-border-color: #00afb9;
+}
+
+/* Espacements des boites */
+.pane, .vbox, .hbox {
+    -fx-spacing: 10px;
+}
