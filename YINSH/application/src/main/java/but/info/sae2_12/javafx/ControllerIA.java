@@ -5,6 +5,7 @@ import but.info.sae2_12.AI.MinimaxAI;
 import but.info.sae2_12.model.Team;
 import but.info.sae2_12.model.actions.Action;
 import but.info.sae2_12.model.state.IState;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -67,19 +68,35 @@ public class ControllerIA {
 
         progressBarEval.setProgress(moy);
     }
+    
     @FXML
     private void onMeilleurCoup() {
         applyWeights();
         IState state = mainController.getModel().getCurrentState();
         if (state == null) return;
 
-        Action bestMove = ai.chooseMove(state);
+        MeilleurCoup.setDisable(true);
+        String texteOriginal = MeilleurCoup.getText();
+        MeilleurCoup.setText("Calcul en cours...");
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Meilleur coup");
-        alert.setHeaderText("Coup recommandé par l'IA");
-        alert.setContentText(bestMove != null ? bestMove.toString() : "Aucun coup disponible.");
-        alert.showAndWait();
+        // processus en arrière plan acr calcul très très lourd 
+        new Thread(() -> {
+            
+            Action bestMove = ai.chooseMove(state);
+
+            Platform.runLater(() -> {
+                
+                MeilleurCoup.setDisable(false);
+                MeilleurCoup.setText(texteOriginal);
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Meilleur coup");
+                alert.setHeaderText("Coup recommande par l'IA");
+                alert.setContentText(bestMove != null ? bestMove.toString() : "Aucun coup disponible.");
+                alert.showAndWait();
+            });
+            
+        }).start();
     }
 
     private void showAlert(String title) {
