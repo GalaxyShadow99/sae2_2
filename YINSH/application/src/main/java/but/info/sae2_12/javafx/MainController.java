@@ -19,76 +19,54 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 /**
- * Contrôleur central de l'application.
- * <p>
- * Initialise le modèle de jeu, relie les sous-contrôleurs entre eux
- * et gère le mode d'interaction courant (normal, édition, retrait de ligne).
- * </p>
+ * Controller des Controller
+ * Gère tout, c'est aussi simple XD
  */
 public class MainController implements Initializable {
 
-    /** Contrôleur de la barre d'état inférieure. */
     @FXML public ControllerBas BasController;
-    /** Contrôleur des actions du menu. */
     @FXML public MenuController MenuController;
-    /** Contrôleur du panneau IA. */
     @FXML public ControllerIA AiController;
-    /** Contrôleur du panneau des paramètres de jeu. */
     @FXML public ControllerJeu JeuController;
-    /** Contrôleur de la zone centrale du plateau. */
     @FXML public ControllerCentre CentreController;
-    
-    /** Propriété indiquant si un gagnant a été déterminé. */
+
     private BooleanProperty winner = new SimpleBooleanProperty(false);
-    /** Modèle de jeu principal. */
     private Model model;
 
-    /** Mode d'interaction courant (normal, édition, retrait de ligne). */
     private InteractionMode interactionMode;
-    
-    /** Épaisseur des bordures des cases hexagonales. */
+
     private final DoubleProperty epaisseurBordures = new SimpleDoubleProperty(1.0);
-    /** Visibilité des coordonnées sur les cases. */
     private final BooleanProperty afficherCoordonnees = new SimpleBooleanProperty(false);
-    /** Mode d'affichage des coordonnées ("Cubique" ou "2D"). */
     private final ObjectProperty<String> modeAffichage = new SimpleObjectProperty<>("Cubique");
 
-    /** Couleur des cases de type 1. */
     private final ObjectProperty<Color> couleurType1 = new SimpleObjectProperty<>();
-    /** Couleur des cases de type 2. */
     private final ObjectProperty<Color> couleurType2 = new SimpleObjectProperty<>();
-    /** Couleur des cases de type 3. */
     private final ObjectProperty<Color> couleurType3 = new SimpleObjectProperty<>();
 
     /**
-     * Retourne la propriété de couleur pour les cases de type 1.
+     * Renvoi la couleur en type 1
      *
-     * @return la propriété de couleur des cases de type 1
+     * @return la COULEUR en 1
      */
     public ObjectProperty<Color> couleurType1Property() { return couleurType1; }
     /**
-     * Retourne la propriété de couleur pour les cases de type 2.
+     * Renvoi la couleur en type 2 (j'espère que c'est pas le diabète)
      *
-     * @return la propriété de couleur des cases de type 2
+     * @return la COULEUR en 2
      */
     public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
     /**
-     * Retourne la propriété de couleur pour les cases de type 3.
+     * Renvoi la couleur en type 3 (bon... C'est le diabète)
      *
-     * @return la propriété de couleur des cases de type 3
+     * @return la COULEUR en 3
      */
     public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
 
     /**
-     * Initialise le contrôleur principal.
-     * <p>
-     * Crée le modèle de jeu, relie tous les sous-contrôleurs,
-     * configure l'écouteur de victoire et bascule le mode d'interaction
-     * en fonction de l'état du jeu.
-     * </p>
+     * Initialisation DU Controller des Controller
      *
-     * @param url            l'emplacement utilisé pour résoudre les chemins relatifs
-     * @param resourceBundle les ressources localisées
+     * @param url l'emplacement utilisé pour les chemins relatifs
+     * @param resourceBundle les ressources
      */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -117,15 +95,9 @@ public class MainController implements Initializable {
 
 
     /**
-     * Bascule le mode d'interaction en fonction de l'état du jeu
-     * et de la sélection de l'utilisateur.
-     * <ul>
-     *   <li>Mode édition si la case à cocher est activée.</li>
-     *   <li>Mode retrait de ligne si des lignes de pions sont présentes.</li>
-     *   <li>Mode normal sinon.</li>
-     * </ul>
+     * Bascule le mode d'interaction en fonction de l'état du jeu et de la sélection du joueur
      *
-     * @return {@code null} (utilisé pour les écouteurs {@code ChangeListener})
+     * @return  null, pourquoi faire un return dans la Javadoc à ce point ?
      */
     private Object changeModeInteraction() {
         if(JeuController.getEdition()){
@@ -142,10 +114,10 @@ public class MainController implements Initializable {
     }
 
     /**
-     * Affiche une boîte de dialogue de victoire si un gagnant est détecté.
+     * Affiche une Pop up de victoire si un winner est détecté.
      *
-     * @param winner {@code true} si un gagnant doit être annoncé
-     * @return {@code false} après affichage
+     * @param winner true si un gagnant doit être annoncé
+     * @return false après affichage
      */
     public boolean winnerPopUp(Boolean winner) {
         if (winner) {
@@ -162,9 +134,9 @@ public class MainController implements Initializable {
     }
 
     /**
-     * Retourne le modèle de jeu.
+     * Renvoi le jeu
      *
-     * @return le modèle de jeu
+     * @return le jeu
      */
     public Model getModel() {
         return model;
@@ -173,7 +145,7 @@ public class MainController implements Initializable {
     /**
      * Modifie la visibilité des coordonnées sur les cases.
      *
-     * @param visible {@code true} pour afficher les coordonnées, {@code false} sinon
+     * @param visible true pour afficher les coordonnées, false sinon
      */
     public void changerVisibiliteCoordonnees(boolean visible) {
         this.afficherCoordonnees.set(visible);
@@ -194,7 +166,7 @@ public class MainController implements Initializable {
     }
 
     /**
-     * Retourne le mode d'interaction actuel.
+     * Renvoi l'intéraction actuel des choses
      *
      * @return le mode d'interaction courant
      */
@@ -203,34 +175,34 @@ public class MainController implements Initializable {
     }
 
     /**
-     * Retourne la propriété d'épaisseur des bordures.
+     * Renvoi l'épaisseur des bordures
      *
-     * @return la propriété d'épaisseur des bordures
+     * @return l'épaisseur des bordures
      */
     public DoubleProperty epaisseurBorduresProperty() {
         return this.epaisseurBordures;
     }
 
     /**
-     * Retourne la propriété de visibilité des coordonnées.
+     * Renvoi la visibilité des coordonnées.
      *
-     * @return la propriété de visibilité des coordonnées
+     * @return la visibilité des coordonnées
      */
     public BooleanProperty afficherCoordonneesProperty() {
         return afficherCoordonnees;
     }
 
     /**
-     * Retourne la propriété du mode d'affichage des coordonnées.
+     * Renvoi du mode d'affichage des coordonnées.
      *
-     * @return la propriété du mode d'affichage
+     * @return le mode d'affichage
      */
     public ObjectProperty<String> modeAffichageProperty() {
         return modeAffichage;
     }
 
     /**
-     * Met à jour la barre de progression de l'IA via le contrôleur IA.
+     * Permet d'update la barre de progression de la Domination Humain Machine (DHM), oui, encore
      */
     public void updateProgressBar() {
         AiController.updateProgressBar(model.getCurrentState());

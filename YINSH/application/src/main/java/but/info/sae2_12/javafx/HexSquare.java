@@ -9,37 +9,25 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Shape;
 
 /**
- * Case hexagonale du plateau de jeu.
- * <p>
- * Dessine un hexagone régulier à la position définie par ses coordonnées,
- * affiche un libellé optionnel (coordonnées cubiques ou 2D) et délègue
- * les événements de souris au mode d'interaction courant.
- * </p>
+ * Permet de simplement afficher le plateau de jeu
  */
 public class HexSquare extends Polygon {
 
-    /** Largeur de l'hexagone. */
     private static final double LARGEUR = 60.0;
-    /** Hauteur de l'hexagone. */
     private static final double HAUTEUR = 60.0;
 
-    /** Couleur de remplissage par défaut de la case. */
-    private Color couleurDeBase; 
-    /** Coordonnée de la case sur le plateau. */
+    private Color couleurDeBase;
     private Coordinate coor;
-    /** Forme affichée sur la case (pion, anneau ou cercle). */
     private Shape forme;
-    /** Libellé affichant les coordonnées de la case. */
     private Label label;
-    /** Contrôleur principal de l'application. */
     private MainController mainController;
 
     /**
-     * Construit une case hexagonale à une coordonnée donnée.
+     * Permet de faire un Hexagone là-bas, pas n'importe où
      *
      * @param coor            la coordonnée de la case sur le plateau
-     * @param couleurInitiale la couleur de remplissage initiale
-     * @param mainController  le contrôleur principal de l'application
+     * @param couleurInitiale la couleur initiale
+     * @param mainController  le Controller des Controller
      */
     public HexSquare(Coordinate coor, Color couleurInitiale, MainController mainController) {
         this.coor = coor;
@@ -92,8 +80,7 @@ public class HexSquare extends Polygon {
     
     
     /**
-     * Configure les écouteurs d'événements de souris :
-     * clic, entrée et sortie, en les déléguant au mode d'interaction courant.
+     * Permet de gérer les intéractions possibles
      */
     private void configurerEvenements() {
         this.setOnMouseClicked(event -> {
@@ -123,7 +110,7 @@ public class HexSquare extends Polygon {
     }
 
     /**
-     * Retourne la coordonnée de cette case sur le plateau.
+     * Permet de savoir il y a quelle case ici
      *
      * @return la coordonnée de la case
      */
@@ -132,7 +119,7 @@ public class HexSquare extends Polygon {
     }
 
     /**
-     * Retourne le libellé affichant les coordonnées de cette case.
+     * Renvoi le libellé d'une case précise, pas une autre
      *
      * @return le libellé de la case
      */
@@ -141,27 +128,27 @@ public class HexSquare extends Polygon {
     }
 
     /**
-     * Retourne la forme (pion, anneau ou cercle) affichée sur cette case.
+     * Permet de savoir ce qu'il y a sur une case donné, type pion ou anneau
      *
-     * @return la forme affichée, ou {@code null} si aucune
+     * @return le type affiché, ou null si aucun
      */
     public Shape getForme() {
         return this.forme;
     }
 
     /**
-     * Définit la forme à afficher sur cette case.
+     * Définit ce qu'il faut afficher ici, pion ou anneau
      *
-     * @param nouvelleForme la nouvelle forme (pion, anneau ou cercle)
+     * @param nouvelleForme ce qu'il faut afficher pion ou anneau
      */
     public void setForme(Shape nouvelleForme) {
         this.forme = nouvelleForme;
     }
 
     /**
-     * Modifie la couleur de base de cette case et met à jour son affichage.
+     * Modifie et update la couleur de la case
      *
-     * @param nouvelleCouleur la nouvelle couleur de remplissage
+     * @param nouvelleCouleur la nouvelle couleur
      */
     public void setCouleurDeBase(Color nouvelleCouleur) {
         this.couleurDeBase = nouvelleCouleur;

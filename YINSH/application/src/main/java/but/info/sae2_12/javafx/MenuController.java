@@ -16,25 +16,22 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Contrôleur des actions du menu : boîte de dialogue "À propos"
- * et sauvegarde/chargement des fichiers de partie (.yns).
+ * Controller du Menu
  */
 public class MenuController {
-    /** Contrôleur principal de l'application. */
     private MainController mainController;
 
     /**
-     * Relie ce contrôleur au contrôleur principal.
+     * Permet de lier ce Controller au Controller des Controller (j'adore dire ça)
      *
-     * @param mainController le contrôleur principal de l'application
+     * @param mainController le Controller des Controller
      */
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
     }
 
     /**
-     * Affiche une boîte de dialogue d'information "À propos"
-     * avec les membres du groupe.
+     * Affiche une Pop Up d'information "À propos" avec les membres de notre groupe et seulement le nôtre
      */
     @FXML
     public void aPropos() {

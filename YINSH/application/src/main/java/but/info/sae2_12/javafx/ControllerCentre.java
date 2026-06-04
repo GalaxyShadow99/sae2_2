@@ -17,36 +17,21 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Contrôleur de la zone centrale du plateau de jeu.
- * <p>
- * Crée les cases hexagonales, affiche les jetons (anneaux et pions)
- * et écoute les changements d'état du modèle pour mettre à jour
- * l'affichage.
- * </p>
+ *Contrôle la zone central de l'application, permet d'afficher quelques trucs comme des Hello World
+ * ou juste une photo assez bizarre mais seulement au milieu
  */
 public class ControllerCentre {
-    /** Panneau contenant le plateau de jeu. */
     @FXML
     private Pane terrain;
-    /** Contrôleur principal de l'application. */
     private MainController mainController;
-    /** Association entre les coordonnées et leurs cases hexagonales. */
     private Map<Coordinate, HexSquare> hexSquares = new HashMap<>();
-    /** Couleur des cases de type 1 (par défaut). */
     private static final Color COULEUR_1 = Color.GRAY;
-    /** Couleur des cases de type 2 (par défaut). */
     private static final Color COULEUR_2 = Color.DARKGRAY;
-    /** Couleur des cases de type 3 (par défaut). */
     private static final Color COULEUR_3 = Color.LIGHTGRAY;
     
     /**
-     * Relie ce contrôleur au contrôleur principal.
-     * <p>
-     * Crée le terrain, affiche les jetons initiaux et enregistre un
-     * écouteur pour mettre à jour l'affichage à chaque changement d'état.
-     * </p>
-     *
-     * @param mainController le contrôleur principal de l'application
+     * Permet de lier ce Controller au Controller des Controller
+     * @param mainController le Controller des Controller
      */
     public void setMainController(MainController mainController){
         this.mainController=mainController;
@@ -63,8 +48,7 @@ public class ControllerCentre {
     }
 
     /**
-     * Crée l'ensemble des cases hexagonales du plateau à partir
-     * de l'état actuel du modèle et les ajoute au panneau.
+     * Crée l'ensemble des cases hexagonales du plateau à partir de l'état actuel du jeu et les ajoute au jeu
      */
     private void creerTerrain(){
         terrain.getChildren().clear();
@@ -108,10 +92,10 @@ public class ControllerCentre {
         }
     }
     /**
-     * Met à jour l'affichage des jetons (anneaux et pions) sur le plateau
-     * en fonction d'un état donné.
+     * Met à jour l'affichage des anneaux et des pions sur le plateau
+     * en fonction de l'état actuel des choses
      *
-     * @param state l'état du modèle contenant les jetons à afficher
+     * @param state l'état du jeu contenant les trucs, anneaux et pions, à afficher
      */
     private void mettreAJourJetons(IState state) {
         for (HexSquare hex : hexSquares.values()) {
@@ -157,19 +141,19 @@ public class ControllerCentre {
         }
     }
     /**
-     * Retourne la case hexagonale correspondant à une coordonnée donnée.
+     * Retourne la case hexagonale correspondant à une coordonnée
      *
-     * @param coor la coordonnée de la case recherchée
-     * @return la case hexagonale associée, ou {@code null} si aucune
+     * @param coor la coordonnée de la case
+     * @return la case hexagonale associée, ou {@code null} si aucune case existe
      */
     public HexSquare getHexSquare(Coordinate coor) {
         return hexSquares.get(coor);
     }
 
     /**
-     * Déclenche la mise à jour de la barre de progression de l'IA.
+     * Déclenche l'update de la barre de progression de la Domination Humain Machine (DHM)
      *
-     * @param mouseEvent l'événement de souris à l'origine de la mise à jour
+     * @param mouseEvent l'événement permettant de trigger cet update
      */
     public void updateProgressBar(MouseEvent mouseEvent) {
         mainController.updateProgressBar();

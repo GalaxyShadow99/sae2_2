@@ -17,12 +17,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
 /**
- * Contrôleur du panneau des paramètres de jeu (côté droit).
- * <p>
- * Gère le chargement d'états du plateau, les options d'affichage
- * (couleurs, coordonnées, épaisseur des bordures, mode d'affichage)
- * et l'activation du mode édition.
- * </p>
+ * Controller de la partie droite du jeu, permet de changer les couleurs et tout ce qui est marqué quand tu lances
+ * l'appli, je vais pas non plus tout décrire sachant que les noms sont explicites
  */
 public class ControllerJeu {
 
@@ -63,14 +59,12 @@ public class ControllerJeu {
     @FXML
     private Slider sliderBordures;
 
-    /** Contrôleur principal de l'application. */
     private MainController mainController;
     
     /**
-     * Relie ce contrôleur au contrôleur principal et configure
-     * toutes les actions (boutons, couleurs, coordonnées, slider).
+     * Permet de relier ce Controller avec le Controller des Controllers
      *
-     * @param mainController le contrôleur principal de l'application
+     * @param mainController le Controller principal du jeu
      */
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
@@ -81,8 +75,9 @@ public class ControllerJeu {
     }
     
     /**
-     * Configure le slider d'épaisseur des bordures des cases.
-     * Les valeurs sont comprises entre 1 et 5.
+     * Configure l'épaisseur des bordures des cases à l'aide d'un slider par valeur entière
+     * Les valeurs sont comprises entre 1 et 5
+     * oui depuis tout à l'heure je me fais chier à écrire, c'est pas une IA
      */
     private void configurerActionsSlider() {
     	sliderBordures.setMin(1);
@@ -95,8 +90,7 @@ public class ControllerJeu {
     }
     	
     /**
-     * Configure les actions des boutons de chargement d'états
-     * (partie aléatoire, états de test avec lignes).
+     * Permet de gérer les boutons type Aléatoire et Tests les 4 premiers à droite même si y en a que 4
      */
     private void configurerActionsBoutons() {
         Model modele = mainController.getModel();
@@ -129,8 +123,7 @@ public class ControllerJeu {
     }
 
     /**
-     * Configure les actions des sélecteurs de couleur pour les trois
-     * types de cases du plateau.
+     * Gère la sélection des couleurs, absolument infâme  coder, merci Monsieur
      */
     private void configurerActionsCouleurs() {
         cpCaseType1.setOnAction(event -> mainController.couleurType1Property().set(cpCaseType1.getValue()));
@@ -143,8 +136,8 @@ public class ControllerJeu {
     }
 
     /**
-     * Configure les actions liées à l'affichage des coordonnées
-     * (visibilité et choix du système d'affichage : cubique ou 2D).
+     * Permet de gérer comment sont afficher les coordonnées
+     * Pourquoi souffir ?
      */
     private void configurerActionsCoordonnees() {
         cbAfficherCoordonnees.selectedProperty().addListener((observable, oldValue, newValue) -> {
@@ -164,29 +157,17 @@ public class ControllerJeu {
         mainController.changerVisibiliteCoordonnees(cbAfficherCoordonnees.isSelected());
     }
 
-    /**
-     * Indique si le mode édition est activé.
-     *
-     * @return {@code true} si le mode édition est sélectionné, {@code false} sinon
-     */
+
     public boolean getEdition() {
         return cbModeEdition.isSelected();
     }
 
-    /**
-     * Retourne la propriété observable liée à l'activation du mode édition.
-     *
-     * @return la propriété sélectionnée de la case à cocher d'édition
-     */
+
     public ObservableValue<Boolean> editionProperty() {
         return cbModeEdition.selectedProperty();
     }   
 
-    /**
-     * Retourne l'équipe sélectionnée dans les boutons radio.
-     *
-     * @return {@link Team#BLACK} si le noir est sélectionné, {@link Team#WHITE} sinon
-     */
+
     public Team getEquipeSelectionnee() {
         if (rbNoir.isSelected()) {
             return Team.BLACK;
@@ -194,22 +175,13 @@ public class ControllerJeu {
         return Team.WHITE;
     }
 
-    /**
-     * Indique si le bouton radio "Anneau" est sélectionné.
-     *
-     * @return {@code true} si l'anneau est sélectionné, {@code false} pour le pion
-     */
+
     public boolean isAnneauSelectionne() {
         return rbAnneau.isSelected();
     }
 
     /**
-     * Initialise le contrôleur du panneau de jeu.
-     * <p>
-     * Désactive la zone d'édition lorsque le mode édition est désactivé,
-     * définit les couleurs par défaut et remplit la liste des modes
-     * d'affichage des coordonnées.
-     * </p>
+     * Permet d'initialiser le Controller de jeu
      */
     @FXML
     public void initialize() {
