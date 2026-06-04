@@ -49,7 +49,7 @@ public class HexSquare extends Polygon {
         );
 
         this.label = new Label(coor.toString());
-        this.label.setStyle("-fx-font-weight: bold; -fx-text-fill: black;"); // en gras donc bien lisible
+        this.label.setStyle("-fx-font-weight: bold; -fx-text-fill: black;"); // en gras
         
         mainController.modeAffichageProperty().addListener((obs, oldMode, newMode) -> {
             if ("Cubique".equals(newMode)) {
@@ -58,10 +58,14 @@ public class HexSquare extends Polygon {
                 this.label.setText(this.coor.to2DCoordinate().toString());
             }
         });        
-        this.label.setLayoutX(centerX - 20); 
-        this.label.setLayoutY(centerY - 8);
-        this.label.visibleProperty().bind(mainController.afficherCoordonneesProperty());
-        
+
+        this.label.setLayoutX(centerX); 
+        this.label.setLayoutY(centerY);
+        // positionner dynamiquement le p'tit Label
+        this.label.translateXProperty().bind(this.label.widthProperty().divide(2));
+        this.label.translateYProperty().bind(this.label.heightProperty().divide(2));
+
+        this.label.visibleProperty().bind(mainController.afficherCoordonneesProperty());        
         configurerEvenements();
     }
     
