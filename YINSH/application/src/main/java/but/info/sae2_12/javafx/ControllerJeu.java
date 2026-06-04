@@ -65,6 +65,16 @@ public class ControllerJeu {
         configurerActionsSlider();
     }
     
+    private void configurerActionsSlider() {
+    	sliderBordures.setMin(1);
+        sliderBordures.setMax(5);
+        sliderBordures.setValue(1);
+        
+        sliderBordures.valueProperty().addListener((observable, oldValue, newValue) -> {
+            mainController.epaisseurBorduresProperty().set(newValue.doubleValue());
+        });
+    }
+    
     private void configurerActionsBoutons() {
         Model modele = mainController.getModel();
 
@@ -115,14 +125,6 @@ public class ControllerJeu {
         });
         
         mainController.changerVisibiliteCoordonnees(cbAfficherCoordonnees.isSelected());
-    }
-
-    private void configurerActionsSlider() {
-        sliderBordures.setMin(1);
-        sliderBordures.setMax(5);
-        sliderBordures.valueProperty().addListener((observable, oldValue, newValue) -> {
-            mainController.epaisseurBorduresProperty().set(newValue.doubleValue());
-        });
     }
 
     public boolean getEdition() {

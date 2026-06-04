@@ -63,28 +63,26 @@ public class MainController implements Initializable {
             }
         });
 
-        model.currentStateProperty().addListener((obs, oldState, newState) -> updateInteractionMode());
-        controllerJeu.editionProperty().addListener((obs, oldVal, newVal) -> updateInteractionMode());
-
-        updateInteractionMode();
+        Bindings.createObjectBinding(() -> changeModeInteraction(),interactionMode);
     }
 
-    private void updateInteractionMode() {
-        if (controllerJeu.getEdition()) {
-            this.interactionMode = new EditionMode();
+    private Object changeModeInteraction() {
+        if(controllerJeu.getEdition()){
+            interactionMode = new EditionMode();
             controllerBas.changeLabelMode("Edition");
-        } else if (model != null && !model.getPawnsLines().isEmpty()) {
-            this.interactionMode = new RemoveLineMode();
+        }else if(!model.getPawnsLines().isEmpty()){
+            interactionMode = new RemoveLineMode();
             controllerBas.changeLabelMode("Retirer ligne");
-        } else {
-            this.interactionMode = new NormalMode();
+        }else {
+            interactionMode = new NormalMode();
             controllerBas.changeLabelMode("Normal");
         }
+        return null;
     }
 
-    public void winnerPopUp(Boolean winner) {
-        if (winner) {
-            Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION, "Winner", ButtonType.OK);
+    public boolean winnerPopUp(Boolean winner){
+        if(winner){
+            Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION,"Winner", ButtonType.OK);
             winnerPopUp.setTitle("Gagnant de la partie");
             if (model.getCurrentState().winner() == Team.BLACK) {
                 winnerPopUp.setContentText("Victoire de BLACK");
@@ -93,19 +91,39 @@ public class MainController implements Initializable {
             }
             winnerPopUp.showAndWait();
         }
+        return false;
     }
 
-    public Model getModel() {
+    public Model getModel(){
         return model;
     }
 
     public void changerVisibiliteCoordonnees(boolean visible) {
-    	
+        this.afficherCoordonnees.set(visible);
     }
+
     public void passerAffichageEnCubique() {
-    	
+        this.modeAffichage.set("Cubique");
     }
+
     public void passerAffichageEn2D() {
-    	
+        this.modeAffichage.set("2D");
     }
+
+    public InteractionMode getInteractionMode() {
+		return this.interactionMode;
+	}
+
+    public DoubleProperty epaisseurBorduresProperty() {
+        return this.epaisseurBordures;
+    }
+
+    public BooleanProperty afficherCoordonneesProperty() {
+    	return afficherCoordonnees;
+	}
+
+    public ObjectProperty<String> modeAffichageProperty() {
+    	return modeAffichage;
+    }
+
 }
