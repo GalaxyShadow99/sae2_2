@@ -112,6 +112,9 @@ public class HexSquare extends Polygon {
     public void setForme(Shape nouvelleForme) {
         this.forme = nouvelleForme;
     }
+    public MainController getMainController() {
+        return mainController;
+    }
 
     public void setCouleurDeBase(Color nouvelleCouleur) {
         this.couleurDeBase = nouvelleCouleur;
