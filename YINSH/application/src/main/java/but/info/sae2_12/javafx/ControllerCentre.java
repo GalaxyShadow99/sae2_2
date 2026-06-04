@@ -8,6 +8,7 @@ import but.info.sae2_12.model.tokens.Token;
 import coordinates.Coordinate;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -121,5 +122,9 @@ public class ControllerCentre {
     }
     public HexSquare getHexSquare(Coordinate coor) {
         return hexSquares.get(coor);
+    }
+
+    public void updateProgressBar(MouseEvent mouseEvent) {
+        mainController.AiController.updateProgressBar();
     }
 }

@@ -62,10 +62,10 @@ public class ControllerIA {
         double aiScore = miniMax.evaluate(state, ai.getAiTeam());
         double opponentScore = miniMax.evaluate(state, ai.getAiTeam().other());
         double total = Math.abs(aiScore) + Math.abs(opponentScore);
-        double normalized = (total == 0) ? 0.5 : (aiScore / total);
-        normalized = Math.max(0.0, Math.min(1.0, normalized));
+        double moy = (total == 0) ? 0.5 : (aiScore / total);
+        moy = Math.max(0.0, Math.min(1.0, moy));
 
-        progressBarEval.setProgress(normalized);
+        progressBarEval.setProgress(moy);
     }
     @FXML
     private void onMeilleurCoup() {

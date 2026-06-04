@@ -21,11 +21,11 @@ import java.util.ResourceBundle;
 public class MainController implements Initializable {
 
     // Noms calqués sur les fx:id de ton Main.fxml
-    @FXML private ControllerBas BasController;         
-    @FXML private MenuController MenuController;       
-    @FXML private ControllerIA AiController;           
-    @FXML private ControllerJeu JeuController;         
-    @FXML private ControllerCentre CentreController;   
+    @FXML public ControllerBas BasController;
+    @FXML public MenuController MenuController;
+    @FXML public ControllerIA AiController;
+    @FXML public ControllerJeu JeuController;
+    @FXML public ControllerCentre CentreController;
     
     private BooleanProperty winner = new SimpleBooleanProperty(false);
     private Model model;
