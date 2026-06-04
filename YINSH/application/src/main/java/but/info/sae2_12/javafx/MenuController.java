@@ -15,13 +15,27 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Contrôleur des actions du menu : boîte de dialogue "À propos"
+ * et sauvegarde/chargement des fichiers de partie (.yns).
+ */
 public class MenuController {
+    /** Contrôleur principal de l'application. */
     private MainController mainController;
 
+    /**
+     * Relie ce contrôleur au contrôleur principal.
+     *
+     * @param mainController le contrôleur principal de l'application
+     */
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
     }
 
+    /**
+     * Affiche une boîte de dialogue d'information "À propos"
+     * avec les membres du groupe.
+     */
     @FXML
     public void aPropos() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -31,6 +45,13 @@ public class MenuController {
         alert.showAndWait();
     }
 
+    /**
+     * Sauvegarde l'état actuel de la partie dans un fichier .yns.
+     * <p>
+     * Ouvre un sélecteur de fichier, puis écrit l'état du modèle
+     * (tour, jetons et leurs positions) au format texte.
+     * </p>
+     */
     @FXML
     public void sauveSous() {
         FileChooser fileChooser = new FileChooser();
@@ -65,6 +86,13 @@ public class MenuController {
         }
     }
 
+    /**
+     * Charge une partie depuis un fichier .yns.
+     * <p>
+     * Ouvre un sélecteur de fichier, lit le format SAE212 et reconstitue
+     * l'état du plateau (tour, jetons) à partir des données lues.
+     * </p>
+     */
     @FXML
     public void charge() {
         FileChooser fileChooser = new FileChooser();
@@ -110,6 +138,14 @@ public class MenuController {
             showErreur("Erreur lors du chargement : " + e.getMessage());
         }
     }
+    /**
+     * Recherche une coordonnée dans l'état donné à partir de sa
+     * représentation textuelle (en ignorant les espaces).
+     *
+     * @param state l'état contenant les coordonnées du plateau
+     * @param repr  la représentation textuelle de la coordonnée recherchée
+     * @return la coordonnée trouvée, ou {@code null} si aucune correspondance
+     */
     private Coordinate trouverCoordonnee(IState state, String repr) {
         for (Coordinate c : state.board().keySet()) {
             if (c.toString().replace(" ", "").equals(repr.replace(" ", ""))) {
@@ -119,6 +155,11 @@ public class MenuController {
         return null;
     }
 
+    /**
+     * Affiche une boîte de dialogue d'erreur avec un message donné.
+     *
+     * @param message le message d'erreur à afficher
+     */
     private void showErreur(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Erreur");
