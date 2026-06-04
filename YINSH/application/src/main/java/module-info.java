@@ -2,7 +2,7 @@ module but.info.sae2_12 {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
-    requires HexagonalCoordinate;
+    requires HexagonalCoordinate ;
 	requires javafx.base;
 
 	opens but.info.sae2_12.javafx to javafx.fxml;
