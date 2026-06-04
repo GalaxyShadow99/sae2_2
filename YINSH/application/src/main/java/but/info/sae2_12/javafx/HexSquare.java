@@ -7,7 +7,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Shape;
-
+/**
+ * Permet de simplement afficher le plateau de jeu
+ */
 public class HexSquare extends Polygon {
 
     private static final double LARGEUR = 60.0;
@@ -18,7 +20,12 @@ public class HexSquare extends Polygon {
     private Shape forme; // représente Pawn, Ring, ou Circle
     private Label label;
     private MainController mainController;
-
+    /**
+     * Permet de faire un Hexagone     
+     * @param coor            la coordonnée de la case sur le plateau
+     * @param couleurInitiale la couleur initiale
+     * @param mainController  le Controller Main
+     */
     public HexSquare(Coordinate coor, Color couleurInitiale, MainController mainController) {
         this.coor = coor;
         this.couleurDeBase = couleurInitiale;
@@ -69,7 +76,9 @@ public class HexSquare extends Polygon {
         configurerEvenements();
     }
     
-    
+    /**
+     * Permet de gérer les intéractions possibles
+     */
     private void configurerEvenements() {
         this.setOnMouseClicked(event -> {
             InteractionMode modeActuel = mainController.getInteractionMode();
@@ -96,7 +105,10 @@ public class HexSquare extends Polygon {
             }
         });
     }
-
+    /**
+     * Permet de savoir il y a quelle case ici
+     * @return la coordonnée de la case
+     */
     public Coordinate getCoordinate() {
         return this.coor;
     }
@@ -115,7 +127,10 @@ public class HexSquare extends Polygon {
     public MainController getMainController() {
         return mainController;
     }
-
+    /**
+     * Modifie et update la couleur de la case
+     * @param nouvelleCouleur la nouvelle couleur
+     */
     public void setCouleurDeBase(Color nouvelleCouleur) {
         this.couleurDeBase = nouvelleCouleur;
         this.setFill(nouvelleCouleur);

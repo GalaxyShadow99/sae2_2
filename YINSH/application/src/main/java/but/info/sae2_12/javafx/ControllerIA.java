@@ -9,6 +9,10 @@ import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+/**
+ * Controller de l'IA, permet d'afficher tous les paramètres de l'IA et d'avoir de l'aide
+ * si on est nul au jeu (comme moi)
+ */
 
 public class ControllerIA {
 
@@ -24,10 +28,17 @@ public class ControllerIA {
     private final MiniMax miniMax = new MiniMax();
 
     private MinimaxAI ai = new MinimaxAI(Team.WHITE,3);
-
+    /**
+     * Relie le Controller IA avec Main controller
+     * @param mainController le Controller des Controller
+     */
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
     }
+    
+    /**
+     * Initialise le Controller IA avec le poids par défaut (normalement le programme pèse pas trop lourd :D)
+     */
     @FXML
     public void initialize() {
 
@@ -39,6 +50,9 @@ public class ControllerIA {
 
     }
 
+    /**
+     * Permet d'appliquer les poids choisis par le joueur pour ajuster le bot
+     */
     private void applyWeights() {
         try {
             MiniMax.INITIAL_RINGS.set(parseOrDefault(Anneau,5));
@@ -51,7 +65,13 @@ public class ControllerIA {
             showAlert("Valeur invalide");
         }
     }
-
+    /**
+     * utilisé par applyWeights récupérerval saisies
+     * Renvoi la valeur de base si problmeme
+     * @param tf le champ de texte à analyser
+     * @param defaultValue la valeur par défaut si l'analyse échoue
+     * @return la valeur numérique lue, ou la valeur par défaut des poids
+     */
     private double parseOrDefault(TextField tf, double defaultValue) {
         try {
             return Double.parseDouble(tf.getText().trim());
@@ -59,6 +79,10 @@ public class ControllerIA {
             return defaultValue;
         }
     }
+    /**
+     * Update la barre de progression en fonction des valeurs des poids 
+     * @param state l'état du jeu à évaluer
+     */
     public void updateProgressBar(IState state) {
         double aiScore = miniMax.evaluate(state, ai.getAiTeam());
         double opponentScore = miniMax.evaluate(state, ai.getAiTeam().other());
@@ -69,6 +93,9 @@ public class ControllerIA {
         progressBarEval.setProgress(moy);
     }
     
+    /**
+     * Aide apportée par l'IA pour la combattre, si jamais on est eclaté (comme moi...) au jeu
+     */
     @FXML
     private void onMeilleurCoup() {
         applyWeights();
@@ -99,6 +126,11 @@ public class ControllerIA {
         }).start();
     }
 
+    /**
+     * Permet d'afficher des erreurs si le besoin se fait sentir d'mbeter l'utilisateur qui nous donne une note définissant notre année
+     * (autant vous dire qu'on en abuse pas)
+     * @param title le titre de la pop up
+     */
     private void showAlert(String title) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);

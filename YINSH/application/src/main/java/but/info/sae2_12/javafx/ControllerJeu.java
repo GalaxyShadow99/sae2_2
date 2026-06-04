@@ -15,7 +15,10 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-
+/**
+ * Controller de la partie droite du jeu, permet de changer les couleurs ...
+ * noms explicites, il est tard pas besoin de plus de documentation 
+ */
 public class ControllerJeu {
 
     @FXML
@@ -54,7 +57,10 @@ public class ControllerJeu {
     private ListView<String> lvModeAffichage;
     @FXML
     private Slider sliderBordures;
-
+    /**
+     * Permet de relier ce Controller avec le Controller des Controllers
+     * @param mainController le Controller principal du jeu
+     */
     private MainController mainController;
     
     public void setMainController(MainController mainController) {
@@ -64,7 +70,11 @@ public class ControllerJeu {
         configurerActionsCoordonnees();
         configurerActionsSlider();
     }
-    
+    /**
+     * Configure l'épaisseur des bordures des cases à l'aide d'un slider par valeur entière
+     * Les valeurs sont comprises entre 1 et 5
+     * oui depuis tout à l'heure je me fais ch*er à écrire, c'est pas une IA :\
+     */
     private void configurerActionsSlider() {
     	sliderBordures.setMin(1);
         sliderBordures.setMax(5);
@@ -74,7 +84,9 @@ public class ControllerJeu {
             mainController.epaisseurBorduresProperty().set(newValue.doubleValue());
         });
     }
-    	
+    /**
+     * Permet de gérer les boutons
+     */
     private void configurerActionsBoutons() {
         Model modele = mainController.getModel();
 
@@ -105,6 +117,9 @@ public class ControllerJeu {
         });
     }
 
+    /**
+     * Gère la sélection des couleurs
+     */
     private void configurerActionsCouleurs() {
         cpCaseType1.setOnAction(event -> mainController.couleurType1Property().set(cpCaseType1.getValue()));
         cpCaseType2.setOnAction(event -> mainController.couleurType2Property().set(cpCaseType2.getValue()));
@@ -114,7 +129,10 @@ public class ControllerJeu {
         mainController.couleurType2Property().set(cpCaseType2.getValue());
         mainController.couleurType3Property().set(cpCaseType3.getValue());
     }
-
+    /**
+     * Permet de gérer comment sont afficher les coordonnées
+     * Pas passé un très bon moment dessus pour être franc
+     */
     private void configurerActionsCoordonnees() {
         cbAfficherCoordonnees.selectedProperty().addListener((observable, oldValue, newValue) -> {
             mainController.changerVisibiliteCoordonnees(newValue);
@@ -152,6 +170,9 @@ public class ControllerJeu {
         return rbAnneau.isSelected();
     }
 
+    /**
+     * Initialise les valeurs de l'UI et bindings
+     */
     @FXML
     public void initialize() {
         zoneEdition.disableProperty().bind(cbModeEdition.selectedProperty().not()); // pour désactiver la zone complète en fct de l'état de la checkbox

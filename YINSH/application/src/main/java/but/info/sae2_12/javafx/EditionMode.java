@@ -7,7 +7,10 @@ import but.info.sae2_12.model.tokens.Token;
 import coordinates.Coordinate;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-
+/**
+ * Permet d'éditer le plateau de toutes les façons possibles et imaginables (mais surtout faisables)
+ * https://bit.ly/4atUQWZ
+ */
 public class EditionMode extends InteractionMode {
 
     private MainController mainController;

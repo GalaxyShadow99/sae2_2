@@ -11,7 +11,9 @@ import javafx.scene.paint.Color;
 
 import java.util.HashSet;
 import java.util.Set;
-
+/**
+ * Mode d'interaction pour le jeu normal.
+ */
 public class NormalMode extends InteractionMode {
 
 

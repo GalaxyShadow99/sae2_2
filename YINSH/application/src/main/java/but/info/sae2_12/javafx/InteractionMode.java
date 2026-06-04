@@ -8,7 +8,9 @@ import javafx.scene.input.MouseEvent;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Permet de gérer tout ce qui va être événement divers et variésé
+ */
 public abstract class InteractionMode implements Observable {
 
     private final List<InvalidationListener> listeners = new ArrayList<>();

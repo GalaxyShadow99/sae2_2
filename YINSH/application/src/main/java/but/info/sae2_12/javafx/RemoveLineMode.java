@@ -8,7 +8,11 @@ import coordinates.Coordinate;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import java.util.Set;
-
+/**
+ * Mode d'interaction pour le retrait d'une ligne de pions (squelette).
+ * Destiné à permettre au joueur de sélectionner une ligne de pions
+ * à retirer du plateau après avoir marqué des points.
+ */
 public class RemoveLineMode extends InteractionMode {
 
     private MainController mainController;

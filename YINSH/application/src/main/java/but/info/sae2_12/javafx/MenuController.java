@@ -15,14 +15,21 @@ import javafx.stage.Stage;
 import java.io.*;
 import java.util.HashMap;
 import java.util.Map;
-
+/**
+ * Controller du Menu
+ */
 public class MenuController {
     private MainController mainController;
-
+    /**
+     * Permet de lier ce Controller au Controller des Controller (j'adore dire ça)
+     * @param mainController le Controller des Controller
+     */
     public void setMainController(MainController mainController) {
         this.mainController = mainController;
     }
-
+    /**
+     * Affiche une Pop Up d'information "À propos"
+     */
     @FXML
     public void aPropos() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -31,7 +38,9 @@ public class MenuController {
         alert.setContentText("Membres : CONSTANTIN Thomas, DUMENIL Gaelig, ERNAULT Kevin, POIRIER Nolan \nSAE 2.2 - BUT Informatique 2025-2026");
         alert.showAndWait();
     }
-
+    /**
+     * Permet de sauvegarder le jeu
+     */
     @FXML
     public void sauveSous() {
         FileChooser fileChooser = new FileChooser();
@@ -71,7 +80,9 @@ public class MenuController {
     }
 
     /* ce fut sacrément long ça */
-    
+    /**
+     * Permet de charger le jeu
+     */
     @FXML
     public void charge() {
         FileChooser fileChooser = new FileChooser();
@@ -127,6 +138,12 @@ public class MenuController {
             showErreur("Erreur lors du chargement : " + e.getMessage());
         }
     }
+    /**
+     * Cherche une case pour trouver ses coordonnées
+     * @param state l'état contenant les coordonnées du plateau
+     * @param repr  la représentation textuelle de la coordonnée recherchée
+     * @return la coordonnée trouvée, ou {@code null} si aucune correspondance
+     */
     private Coordinate trouverCoordonnee(IState state, String repr) {
         for (Coordinate c : state.board().keySet()) {
             if (c.toString().replace(" ", "").equals(repr.replace(" ", ""))) {
@@ -135,7 +152,10 @@ public class MenuController {
         }
         return null;
     }
-
+    /**
+     * Affiche une boîte de dialogue d'erreur avec un message donné.
+     * @param message le message d'erreur à afficher
+     */
     private void showErreur(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Erreur");

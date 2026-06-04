@@ -17,6 +17,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ *Contrôle la zone central de l'app, pour afficher le plateau
+ */
 public class ControllerCentre {
     @FXML
     private Pane terrain;
@@ -25,7 +28,10 @@ public class ControllerCentre {
     private static final Color COULEUR_1 = Color.GRAY;
     private static final Color COULEUR_2 = Color.DARKGRAY;
     private static final Color COULEUR_3 = Color.LIGHTGRAY;
-    
+    /**
+     * Permet de lier ce Controller au Controller des Controller (le saint Controleur)
+     * @param mainController le Controller des Controller
+     */
     public void setMainController(MainController mainController){
         this.mainController=mainController;
         
@@ -39,7 +45,9 @@ public class ControllerCentre {
             }
         });
     }
-
+    /**
+     * Crée l'ensemble des cases hexa du plateau à partir de l'état actuel 
+     */
     private void creerTerrain(){
         terrain.getChildren().clear();
         hexSquares.clear();
@@ -82,6 +90,10 @@ public class ControllerCentre {
             terrain.getChildren().add(label);
         }
     }
+    /**
+     * Met à jour l'affichage des anneaux et des pions sur le plateau
+     * @param state l'état du jeu contenant les anneaux et pions
+     */
     private void mettreAJourJetons(IState state) {
         for (HexSquare hex : hexSquares.values()) {
             if (hex.getForme() != null) {

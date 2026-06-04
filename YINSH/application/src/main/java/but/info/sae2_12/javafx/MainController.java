@@ -17,7 +17,10 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.paint.Color;
 import java.net.URL;
 import java.util.ResourceBundle;
-
+/**
+ * Controller des Controller, le grand chef
+ * Gère tout, c'est aussi simple XD
+ */
 public class MainController implements Initializable {
 
     // Noms calqués sur les fx:id de ton Main.fxml
@@ -44,6 +47,11 @@ public class MainController implements Initializable {
     public ObjectProperty<Color> couleurType2Property() { return couleurType2; }
     public ObjectProperty<Color> couleurType3Property() { return couleurType3; }
 
+    /**
+     * Initialisation DU Controller des Controller
+     * @param url l'emplacement utilisé pour les chemins relatifs
+     * @param resourceBundle les ressources
+     */
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         FactoryDoubled f = new FactoryDoubled();
@@ -70,6 +78,10 @@ public class MainController implements Initializable {
     }
 
 
+    /**
+     * Bascule le mode d'interaction en fonction de l'état du jeu et de la sélection du joueur
+     * @return  null
+     */
     private Object changeModeInteraction() {
         if(JeuController.getEdition()){
             interactionMode = new EditionMode(this);
@@ -84,6 +96,11 @@ public class MainController implements Initializable {
         return null;
     }
 
+    /**
+     * Affiche une Pop up de victoire si un winner est détecté.
+     * @param winner true si un gagnant doit être annoncé
+     * @return false après affichage
+     */
     public boolean winnerPopUp(Boolean winner) {
         if (winner) {
             Alert winnerPopUp = new Alert(Alert.AlertType.INFORMATION, "Winner", ButtonType.OK);
@@ -98,18 +115,27 @@ public class MainController implements Initializable {
         return false;
     }
 
+    
     public Model getModel() {
         return model;
     }
 
+    /**
+     * Modifie la visibilité des coordonnées sur les cases.
+     * @param visible true pour afficher les coordonnées, false sinon
+     */
     public void changerVisibiliteCoordonnees(boolean visible) {
         this.afficherCoordonnees.set(visible);
     }
-
+    /**
+     * Passe l'affichage des coordonnées en mode cubique.
+     */
     public void passerAffichageEnCubique() {
         this.modeAffichage.set("Cubique");
     }
-
+    /**
+     * Passe l'affichage des coordonnées en mode 2D.
+     */
     public void passerAffichageEn2D() {
         this.modeAffichage.set("2D");
     }
@@ -117,19 +143,30 @@ public class MainController implements Initializable {
     public InteractionMode getInteractionMode() {
         return this.interactionMode;
     }
-
+    /**
+     * Renvoi la property d'épaisseur des bordures
+     * @return l'épaisseur des bordures
+     */
     public DoubleProperty epaisseurBorduresProperty() {
         return this.epaisseurBordures;
     }
-
+    /**
+     * Renvoi la property de visibilité des coordonnées.
+     * @return la visibilité des coordonnées
+     */
     public BooleanProperty afficherCoordonneesProperty() {
         return afficherCoordonnees;
     }
-
+    /**
+     * Renvoi property du mode d'affichage des coordonnées.
+     * @return le mode d'affichage
+     */
     public ObjectProperty<String> modeAffichageProperty() {
         return modeAffichage;
     }
-
+    /**
+     * Permet d'update la barre de progression de la Domination Humain Machine (DHM), oui, encore
+     */
     public void updateProgressBar() {
         AiController.updateProgressBar(model.getCurrentState());
     }
