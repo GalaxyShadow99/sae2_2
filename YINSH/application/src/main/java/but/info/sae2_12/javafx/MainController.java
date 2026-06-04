@@ -24,7 +24,7 @@ public class MainController implements Initializable {
     @FXML
     private ControllerBas controllerBas;
     @FXML
-    private ControllerMenu controllerMenu;
+    private MenuController controllerMenu;
     @FXML
     private ControllerIA controllerIA;
     @FXML
