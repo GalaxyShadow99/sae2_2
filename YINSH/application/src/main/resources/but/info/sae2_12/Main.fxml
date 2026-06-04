@@ -13,7 +13,7 @@
         <fx:include fx:id="menu" source=""/>
     </top>
     <center>
-        <fx:include fx:id="centre" source=""/>
+        <fx:include fx:id="centre" source="centre.fxml"/>
     </center>
     <left>
         <fx:include fx:id="ia" source=""/>
