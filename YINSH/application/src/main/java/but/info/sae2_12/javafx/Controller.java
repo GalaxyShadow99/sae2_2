@@ -36,4 +36,8 @@ public class Controller implements Initializable {
         }
         return false;
     }
+
+    public Model getModel(){
+        return model;
+    }
 }
