@@ -5,6 +5,8 @@ module but.info.sae2_12 {
     requires HexagonalCoordinate;
 	requires javafx.base;
 
+	opens but.info.sae2_12.javafx to javafx.fxml;
+	
     opens but.info.sae2_12 to javafx.fxml;
     opens but.info.sae2_12.model to javafx.base;
     opens but.info.sae2_12.model.state to javafx.base;
