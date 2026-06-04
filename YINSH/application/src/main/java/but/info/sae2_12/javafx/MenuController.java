@@ -43,11 +43,7 @@ public class MenuController {
     }
 
     /**
-     * Sauvegarde l'état actuel de la partie dans un fichier .yns.
-     * <p>
-     * Ouvre un sélecteur de fichier, puis écrit l'état du modèle
-     * (tour, jetons et leurs positions) au format texte.
-     * </p>
+     * Permet de sauvegarder le jeu, sympa
      */
     @FXML
     public void sauveSous() {
@@ -84,11 +80,7 @@ public class MenuController {
     }
 
     /**
-     * Charge une partie depuis un fichier .yns.
-     * <p>
-     * Ouvre un sélecteur de fichier, lit le format SAE212 et reconstitue
-     * l'état du plateau (tour, jetons) à partir des données lues.
-     * </p>
+     * Charge la partie sauvegarder plus haut, sinon pourquoi sauvegarder ?
      */
     @FXML
     public void charge() {
@@ -136,8 +128,7 @@ public class MenuController {
         }
     }
     /**
-     * Recherche une coordonnée dans l'état donné à partir de sa
-     * représentation textuelle (en ignorant les espaces).
+     * Cherche yne case pour trouver ses coordonnées
      *
      * @param state l'état contenant les coordonnées du plateau
      * @param repr  la représentation textuelle de la coordonnée recherchée
