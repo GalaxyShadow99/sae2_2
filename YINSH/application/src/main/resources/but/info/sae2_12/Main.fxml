@@ -10,18 +10,18 @@
             xmlns:fx="http://javafx.com/fxml"
             prefHeight="400.0" prefWidth="600.0">
     <top>
-        <fx:include source=""></fx:include>
+        <fx:include fx:id="menu" source=""/>
     </top>
     <center>
-        <fx:include source=""></fx:include>
+        <fx:include fx:id="centre" source=""/>
     </center>
     <left>
-        <fx:include source=""></fx:include>
+        <fx:include fx:id="ia" source=""/>
     </left>
     <right>
-        <fx:include source=""></fx:include>
+        <fx:include fx:id="jeu" source=""/>
     </right>
     <bottom>
-        <fx:include source="bas.fxml"></fx:include>
+        <fx:include fx:id="Bas" source="bas.fxml"/>
     </bottom>
 </BorderPane>

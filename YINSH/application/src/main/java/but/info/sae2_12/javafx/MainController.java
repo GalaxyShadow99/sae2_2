@@ -4,6 +4,7 @@ import but.info.sae2_12.model.Model;
 import but.info.sae2_12.model.Team;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -13,6 +14,17 @@ import java.util.ResourceBundle;
 
 public class MainController implements Initializable {
 
+    @FXML
+    private ControllerBas controllerBas;
+    @FXML
+    private ControllerMenu controllerMenu;
+    @FXML
+    private ControllerIA controllerIA;
+    @FXML
+    private ControllerJeu controllerJeu;
+    @FXML
+    private ControllerCentre controllerCentre;
+
     private InteractionMode interactionMode;
 
     private BooleanProperty winner = new SimpleBooleanProperty(false);
@@ -21,6 +33,11 @@ public class MainController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        controllerBas.setMainController(this);
+        controllerCentre.setMainController(this);
+        controllerIA.setMainController(this);
+        controllerJeu.setMainController(this);
+        controllerMenu.setMainController(this);
 
     }
 
