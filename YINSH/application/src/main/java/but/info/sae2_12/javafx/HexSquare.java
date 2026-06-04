@@ -29,8 +29,15 @@ public class HexSquare extends Polygon {
         this.strokeWidthProperty().bind(mainController.epaisseurBorduresProperty());
 
         Point centre = coor.to2DCoordinate();
-        double centerX = centre.x();
-        double centerY = centre.y();
+        
+        double espacementX = LARGEUR / 2.0; 
+        double espacementY = HAUTEUR * 0.75; 
+
+        double offsetX = 250.0;
+        double offsetY = 100.0;
+
+        double centerX = (centre.x() * espacementX) + offsetX;
+        double centerY = (centre.y() * espacementY) + offsetY;
 
         this.getPoints().addAll(
             centerX - LARGEUR / 2, centerY - HAUTEUR / 4, // haut gauche
@@ -50,13 +57,15 @@ public class HexSquare extends Polygon {
                 this.label.setText(this.coor.to2DCoordinate().toString());
             }
         });
-        // Positionnement centre 
+        
         this.label.setLayoutX(centerX - 10);
         this.label.setLayoutY(centerY - 5);
-
+        this.label.visibleProperty().bind(mainController.afficherCoordonneesProperty());
+        
         configurerEvenements();
     }
-
+    
+    
     private void configurerEvenements() {
         this.setOnMouseClicked(event -> {
             InteractionMode modeActuel = mainController.getInteractionMode();
