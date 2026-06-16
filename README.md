@@ -16,10 +16,8 @@ Voici quelques captures d'écran du projet pour montrer l'interface et ses fonct
 
 ![Configuration et paramètres de l'IA](ReadmeImages/IA.png)
 
+[![Watch the video]()](https://github.com/GalaxyShadow99/sae2_2/raw/refs/heads/master/ReadmeImages/demo.webm)
 
-<video width="320" height="240" controls>
-  <source src="ReadmeImages/demo.webm" type="video/mp4">
-</video>
 > Petite démonstration des capactitées de notre application !
 ---
 
