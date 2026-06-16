@@ -16,7 +16,7 @@ Voici quelques captures d'écran du projet pour montrer l'interface et ses fonct
 
 ![Configuration et paramètres de l'IA](ReadmeImages/IA.png)
 
-[![Regarder la vidéo de démonstration](ReadmeImages/Capture_Jeu.png)](https://github.com/GalaxyShadow99/sae2_2/blob/master/ReadmeImages/demo.webm)
+[![Regarder la vidéo de démonstration](ReadmeImages/Capture_Jeu.png)](https://github.com/GalaxyShadow99/sae2_2/raw/refs/heads/master/ReadmeImages/demo.webm)
 
 > *Cliquez sur l'image ci-dessus pour ouvrir et lire la vidéo directement dans votre navigateur.*
 > Petite démonstration des capactitées de notre application !
